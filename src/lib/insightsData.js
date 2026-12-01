@@ -7377,4 +7377,158 @@ For the wider landscape of agents that can buy, see [What Are AI Shopping Agents
         }
     ]
 },
+{
+    id: "68",
+    slug: "what-is-the-chatgpt-product-feed",
+    title: "What Is the ChatGPT Product Feed? How Merchants Get Listed",
+    category: "Agentic Commerce",
+    categoryPage: "/agentic-commerce",
+    relatedSlugs: [
+        "what-are-ai-shopping-agents",
+        "chatgpt-wallet-ai-agent-payments-merchants",
+        "what-is-agentic-merchandising"
+    ],
+    date: "2026-12-01T09:13:00Z",
+    dateModified: "2026-12-01T09:13:00Z",
+    author: "AIV Research Desk",
+    readTime: "8 min read",
+    image: "/images/insights/what-is-the-chatgpt-product-feed.webp",
+    imageAlt: "Curved roller conveyors in an automated warehouse with tall storage racks and cardboard boxes under fluorescent ceiling lights",
+    excerpt: "The ChatGPT product feed is the catalogue file OpenAI uses for product discovery. What it requires, how Business Hub works, and what a feed cannot do.",
+    reverifyTriggers: [
+        "Businesses in ChatGPT leaves beta, or Business Hub changes its claim or identity verification steps",
+        "OpenAI opens standard product feed uploads to markets beyond the US",
+        "OpenAI publishes a refresh cadence, file size limit or new version of the product feed schema",
+        "Checkout eligibility for feed products opens to merchants through Business Hub"
+    ],
+    content: `The **ChatGPT product feed** is a structured file of a merchant's catalogue, one row per purchasable item or variant, that OpenAI uses to find and show products when people shop in ChatGPT. Since OpenAI opened **Businesses in ChatGPT** in beta on 10 November 2026, merchants submit the feed themselves through **Business Hub**: claim the business, pass an identity check, then upload a file with nine required product fields and two market fields. A feed makes products eligible to appear; it does not buy placement, confirm a purchase or replace the merchant's own checkout.
+
+## What Is the ChatGPT Product Feed?
+
+**OpenAI's product feed** is the catalogue data source for discovery in ChatGPT. OpenAI's [Submit product feeds guide](https://developers.openai.com/commerce/guides/submit-product-feeds) puts it plainly: "A feed supplies structured catalog data." The same page adds that ChatGPT can also use "other available retail and public web sources" for product discovery, so a feed is one input to ChatGPT's answers, not the only one.
+
+The feed sits inside a longer shopping journey that OpenAI describes in its [commerce Partner Playbook](https://developers.openai.com/commerce/guides/overview). A customer describes what they need, ChatGPT looks for options from the public web, private API integrations and, for retail, merchant product feeds, the customer compares offers, and the purchase then moves to **browser use** or a **plugin**. The feed covers the second step only. In OpenAI's words, "the feed does not update a cart or confirm a purchase. Your live website or plugin still checks the current offer when a customer acts."
+
+That split matters for how merchants should think about it. The feed is a statement of what a store sells, at what price and in what stock state. The transaction still runs through the merchant's site or a plugin the merchant builds, and payment can run through **ChatGPT Wallet**, which OpenAI's [payments guide](https://developers.openai.com/commerce/guides/accept-payments) says needs no Wallet-specific integration on an existing checkout.
+
+## How Do Merchants Submit a Product Feed to ChatGPT?
+
+**Business Hub** is OpenAI's tool for claiming a business profile in ChatGPT, and it is now the front door for product feeds. OpenAI's [launch post](https://openai.com/index/introducing-businesses-chatgpt/) of 10 November 2026 says verified businesses can "add self-service product feeds with pricing and availability", and frames the audience as "the 1.2 billion people who use ChatGPT each week". The submission sequence, taken from OpenAI's guide and its [Help Center article](https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt), runs as follows.
+
+| Step | What happens | Detail from OpenAI |
+|---|---|---|
+| 1. Claim the business | Find the profile in Business Hub and confirm it | Verify by business phone, business email, a DNS TXT record on the domain, or a Shopify connection |
+| 2. Verify identity | Identity check in the product section | Required before uploading products; Persona "may ask for business registration details, proof of your authority or a government-issued ID" |
+| 3. Choose markets | Select countries and currencies | Standard uploads currently target the US |
+| 4. Prepare the feed | Follow the product feed schema | Required fields in every record; keep \`item_id\` values stable |
+| 5. Deliver | One method: manual upload, hosted HTTPS URL or SFTP | Full snapshots; review the upload and correct errors |
+
+Three details from the Help Center change the setup for many merchants. First, "you don't need an Ads account or a ChatGPT Enterprise agreement to claim an eligible business." Second, a Shopify merchant that connects its store from Business Hub can use its existing Shopify catalogue and does not "need to set up a new catalog or upload a separate product feed"; the launch post says the store can be connected from Business Hub or the Shopify admin. Third, if Business Hub cannot import a hosted feed file, OpenAI's advice is to upload a CSV instead.
+
+After upload, the feedback loop is thin. The Help Center says "a successful upload confirms we received the file", not that products are live; merchants are pointed to upload history to see whether processing has finished, and to an Issues tab, where available, for row errors. Even after processing, OpenAI warns, "some items may be missing or out of date." The guide lists three delivery methods and no API for pushing feed updates.
+
+Geography is narrower than the headline suggests. OpenAI's 19 November update to the launch post says ecommerce and online service businesses "based outside the U.S. are now eligible to claim". Claiming a profile and listing products are different things, though: the [product feed schema](https://developers.openai.com/commerce/specs/file-upload/products) says "the standard OpenAI-format upload currently targets the US" and that additional markets need OpenAI's confirmation first.
+
+## Which Fields Does the ChatGPT Product Feed Require?
+
+**The ChatGPT product feed schema** requires eleven fields on every row: nine product fields and two market fields. OpenAI's schema page lists them, with a title limit to aim for of 150 characters and a description limit of 5,000.
+
+| Field | What it holds | Rule worth knowing |
+|---|---|---|
+| \`item_id\` | Stable ID for the item or variant | "Never reuse it for a different item" |
+| \`title\` | Product name, including the selected variant | Aim for 150 characters or fewer |
+| \`description\` | Factual plain-text description | Aim for 5,000 characters or fewer |
+| \`url\` | Product page, variant selected where possible | Must be public; keep it stable |
+| \`brand\` | Brand as shown on the product page | Real brand, not a placeholder |
+| \`seller_name\` | Seller supplying the offer | Required on every row |
+| \`image_url\` | Main image for this variant | Direct JPEG or PNG link |
+| \`availability\` | \`in_stock\`, \`out_of_stock\`, \`pre_order\`, \`backorder\` or \`unknown\` | Omitted or unrecognised values reject the row |
+| \`price\` | Regular price as amount plus currency | Written as \`79.99 USD\`, no thousands separators |
+| \`target_countries\` | Destination countries | Standard uploads use \`["US"]\` |
+| \`store_country\` | Country of the seller's store | Standard uploads use \`US\` |
+
+Variants get one row each. Every variant row carries its own \`item_id\`, price, stock state, URL and images, shares a \`group_id\` with its siblings, sets \`listing_has_variations\` to true and lists its options in a \`variant_dict\`, such as colour and size. OpenAI also says to keep IDs stable when price, stock, title or images change, and to "never include price in an offer ID".
+
+The optional fields cover what shoppers compare: condition, material, colour, size, dimensions, extra images, shipping charges, return windows, and review aggregates through \`review_count\` and \`star_rating\`. The schema draws a line around reviews, though: "Raw review entries and question-and-answer lists are not part of this discovery contract." Some fields, including \`marketplace_seller\`, \`size_system\` and store-level ratings, only work on integrations configured to carry them, and OpenAI warns that adding those columns to a standard upload "does not enable them".
+
+## Can a Google Merchant Center Feed Be Reused for ChatGPT?
+
+**A Google Merchant Center feed** is the closest thing most merchants already have, and it maps onto OpenAI's schema closely but not exactly. The comparison below sets OpenAI's schema against Google's [product data specification](https://support.google.com/merchants/answer/7052112), both read on 1 December 2026.
+
+| Topic | Google Merchant Center | ChatGPT product feed |
+|---|---|---|
+| Item ID | \`id\` | \`item_id\` |
+| Product page | \`link\` | \`url\` |
+| Main image | \`image_link\` | \`image_url\` |
+| Title and description | Max 150 and 5,000 characters | Aim for 150 and 5,000 characters |
+| Brand | Required for new products, except movies, books and music | Required on every row |
+| Seller name | Not in the attributes Google requires for all products | Required on every row |
+| MPN | Required when the product has no GTIN | Optional; "do not invent a value to replace a missing GTIN" |
+| Stock values | Includes \`preorder\` | Uses \`pre_order\` and adds an explicit \`unknown\` |
+| Market | Set in Merchant Center | \`target_countries\` and \`store_country\` on each row |
+
+The practical reading is that a Merchant Center export is a starting point, not a drop-in file. Field names change, \`seller_name\` and the two market fields have to be added, and the GTIN rules pull in opposite directions. Google asks for an MPN when no GTIN exists; OpenAI asks merchants not to invent one as a substitute. Any feed pipeline that generates placeholder MPNs to satisfy Google needs a rule that strips them from the ChatGPT export, rather than a straight copy of the Google feed.
+
+## What Does a Product Feed Not Do?
+
+It is tempting to treat the feed as a ranking lever. OpenAI's own documents rule that reading out in four places.
+
+* **Eligibility is not display.** The schema's \`is_eligible_search\` flag defaults to true, and OpenAI adds that "eligibility does not guarantee display".
+* **Claiming is not ranking.** The [Businesses in ChatGPT page](https://openai.com/business/businesses-in-chatgpt/) says "claiming does not guarantee higher placement or sales" and that ChatGPT "continues to make independent recommendations and comparisons". The Help Center adds that connecting a feed does not "guarantee that ChatGPT recommends your products".
+* **A flag is not checkout.** "Checkout requires a separately enabled integration," the schema says, and "setting an eligibility flag does not complete checkout onboarding." Fields such as \`is_eligible_checkout\`, \`seller_privacy_policy\` and \`seller_tos\` only matter once that integration exists.
+* **Dates do not schedule anything.** \`pre_order\` and \`backorder\` "do not schedule a future stock change", and a sale needs a feed update when it starts and ends.
+
+Paid placement is a separate track. OpenAI's launch post says businesses can sponsor a **Business Agent** as a destination for ChatGPT Ads, and that "sponsored placements are clearly labeled and separate from ChatGPT responses". A feed does not touch that system unless the merchant also sets up Ads, which uses its own \`is_ads_eligible\` flag.
+
+The more overlooked gate is the merchant's own firewall. Because the purchase moves to the merchant's site, ChatGPT's cloud browser has to get through. OpenAI's [browser access guide](https://developers.openai.com/commerce/guides/enable-browser-access) warns that a firewall "may block or interrupt the visit", which "can prevent the person from completing what they came to do, such as making a purchase". It says Akamai, Cloudflare, HUMAN and Vercel verify ChatGPT's request signatures automatically, while other providers need manual setup. A clean feed that leads to a blocked checkout page still loses the sale.
+
+## What Should Merchants Check Before Uploading?
+
+The checks below come straight from OpenAI's schema and guides, and cover the faults most likely to cost rows or sales.
+
+* **Availability on every row.** A missing or misspelt stock value rejects the row; use \`unknown\` only when stock really is unknown.
+* **Prices in the right format.** Amount, a space, then the three-letter currency code, with no thousands separators. A \`sale_price\` must be lower than \`price\` and in the same currency, or it is ignored.
+* **Stable IDs.** \`item_id\`, \`group_id\` and \`offer_id\` should survive price, title and image changes.
+* **Valid GTINs or none.** OpenAI accepts 8, 12, 13 or 14 digit GTINs with a valid check digit, kept as strings to preserve leading zeros, and says not to submit an ISBN-10.
+* **Public URLs.** Product and image URLs must be publicly reachable, ideally over HTTPS.
+* **Checkout pages that let ChatGPT in.** Confirm the CDN or bot-management tool recognises ChatGPT's agent before relying on browser checkout.
+
+One gap is worth knowing about. OpenAI's current feed pages, read on 1 December 2026, state no refresh cadence, no processing time and no file size limit. Refresh schedules and size limits quoted in third-party guides could not be confirmed against OpenAI's live documentation, so merchants should treat them as unverified and keep the feed current whenever price or stock changes.
+
+## Where the Product Feed Fits in Agentic Commerce
+
+The explainer on [AI shopping agents](/news-insights/what-are-ai-shopping-agents) covers how those agents choose, and the piece on [agentic merchandising](/news-insights/what-is-agentic-merchandising) covers why feed attributes now shape what agents can say about a product. On the payment side, [ChatGPT Wallet](/news-insights/chatgpt-wallet-ai-agent-payments-merchants) handles the step the feed deliberately leaves out.
+
+For merchants, the order of work follows from OpenAI's own split: claim and verify in Business Hub, send a clean feed, then make sure the site and checkout let ChatGPT's browser complete the visit. The feed earns a place in the comparison. The site still has to close the sale.`,
+    faqs: [
+        {
+            question: "What is the ChatGPT product feed?",
+            answer: "The ChatGPT product feed is a structured catalogue file, one row per item or variant, that OpenAI uses for product discovery in ChatGPT. It carries identifiers, titles, prices, stock status, images and seller details, but it does not update carts or confirm purchases."
+        },
+        {
+            question: "How do I get my products into ChatGPT?",
+            answer: "Merchants claim their business in OpenAI's Business Hub, complete an identity check, choose their markets and then upload a product feed by manual upload, hosted HTTPS URL or SFTP. Shopify merchants can use their existing Shopify catalogue without a separate feed."
+        },
+        {
+            question: "What fields are required in the ChatGPT product feed?",
+            answer: "The ChatGPT product feed requires nine product fields on every row: item_id, title, description, url, brand, seller_name, image_url, availability and price. It also requires target_countries and store_country, which standard uploads set to the US."
+        },
+        {
+            question: "Does a product feed improve ranking in ChatGPT?",
+            answer: "No, OpenAI does not say a product feed improves ranking. Its documentation states that eligibility does not guarantee display, that claiming a business does not guarantee higher placement or sales, and that ChatGPT continues to make independent recommendations."
+        },
+        {
+            question: "Can I reuse my Google Merchant Center feed for ChatGPT?",
+            answer: "A Google Merchant Center feed is a good starting point for a ChatGPT product feed but not a drop-in file. Field names differ, seller_name and two market fields must be added, and OpenAI asks merchants not to invent MPNs to replace missing GTINs, which Google's rules can encourage."
+        },
+        {
+            question: "Does the ChatGPT product feed enable checkout in ChatGPT?",
+            answer: "No, the ChatGPT product feed alone does not enable checkout. OpenAI says checkout requires a separately enabled integration and that setting an eligibility flag does not complete checkout onboarding; purchases otherwise run through the merchant's own site or plugin."
+        },
+        {
+            question: "Which countries can use the ChatGPT product feed?",
+            answer: "Standard ChatGPT product feed uploads currently target the United States, and other markets need OpenAI's confirmation. Since 19 November 2026, ecommerce businesses outside the US can claim a profile in Business Hub, but claiming is separate from listing products."
+        }
+    ]
+},
 ];
