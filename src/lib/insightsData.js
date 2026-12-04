@@ -7531,4 +7531,149 @@ For merchants, the order of work follows from OpenAI's own split: claim and veri
         }
     ]
 },
+{
+    id: "69",
+    slug: "aws-agentcore-payments-shopping-agent-checkout",
+    title: "AWS AgentCore Payments Puts Checkout Inside Shopping Agents",
+    category: "Agentic Payments",
+    categoryPage: "/agentic-payments",
+    relatedSlugs: [
+        "chatgpt-wallet-ai-agent-payments-merchants",
+        "x402-protocol-how-machine-to-machine-payments-work",
+        "walmart-agent-gateway-meta-muse-ai-shopping-agents"
+    ],
+    date: "2026-12-04T09:05:00Z",
+    dateModified: "2026-12-04T09:05:00Z",
+    author: "AIV Research Desk",
+    readTime: "8 min read",
+    image: "/images/insights/aws-agentcore-payments-shopping-agent-checkout.webp",
+    imageAlt: "Rows of white electrical switchgear cabinets along a concrete aisle in an industrial hall with steel roof trusses",
+    excerpt: "AWS AgentCore payments lets a merchant's shopping agent take payment via Stripe, PayPal or Amazon Pay. How approval, capture and disputes work, and the limits.",
+    reverifyTriggers: [
+        "AWS labels AgentCore payments for agentic commerce as preview or generally available, or changes its pricing from no charge",
+        "AWS adds a payment service provider beyond Amazon Pay, Stripe and PayPal, or a currency beyond USD and EUR",
+        "SETUP (save a payment method, charge later) extends beyond Stripe",
+        "AgentCore payments starts relaying refunds and disputes, or adds built-in buyer authentication to the approval step"
+    ],
+    content: `**AgentCore payments** is the checkout layer AWS added to Amazon Bedrock AgentCore on 29 November 2026: a merchant's own AI shopping agent can now take a buyer's payment through the merchant's existing Stripe, PayPal or Amazon Pay account without sending the buyer to a separate checkout. AWS hosts the approval step, in which the buyer confirms the exact merchant, line items and total, and keeps a signed record of it, while the money moves through the payment provider, outside AWS. The approval fixes the terms of the sale; AWS's own documentation says it does not prove who the buyer is.
+
+## What Did AWS Announce on 29 November?
+
+AWS posted the launch [on its What's New feed](https://aws.amazon.com/about-aws/whats-new/2026/11/agentcore-payments-agentic-e-commerce/) on 29 November 2026, the day before Cyber Monday. The announcement says developers can add checkout to shopping agents they already run, so a buyer can find a product and complete the order inside the conversation.
+
+The safeguards in the announcement are specific. Each charge needs the buyer to approve the items and the total, and AgentCore "keeps a signed record of that approval" that the agent cannot alter. Card details go through the provider's own payment form, so the agent never sees them. AWS also says "Merchants set spending limits through AgentCore policy", can watch every transaction through AgentCore observability, and can charge at once or capture later, for example for pre-orders or tickets.
+
+**Merchant of record** stays with the merchant. The announcement says merchants keep their existing payment provider, and the [agentic commerce guide](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-agentic-commerce.html) puts the money flow plainly: "Funds move from the buyer to you through your payment service provider, outside AWS."
+
+## How Does AgentCore Payments Checkout Work?
+
+**A payment intent** is the object that tracks one purchase from creation to capture. AWS's guide describes the same five steps for every provider:
+
+1. The merchant sets up a connector for each provider account, once.
+2. The agent's tools create a payment intent with the checkout details and a capture strategy. Status: CREATED.
+3. The buyer approves the intent in a widget that AgentCore payments hosts, embedded as an iframe in the merchant's own checkout page.
+4. The merchant's backend starts checkout with the provider, and the buyer pays on the merchant's page. Status: INITIATED.
+5. The backend authorises, captures or cancels. The intent ends as CAPTURED, CANCELLED, or FAILED after a decline.
+
+The split of duties matters more than the step list. In AWS's design the agent only creates, reads and cancels payment intents through its tools. The merchant's backend, "which the agent never calls", handles approval, starts checkout and moves money. Credentials for the provider sit in **AgentCore Identity**: an Amazon Pay token, a Stripe restricted key, or a PayPal client ID and secret, according to the [AgentCore payments overview](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments.html).
+
+Each provider gives the buyer its own payment experience. With Amazon Pay the buyer pays with their Amazon account; with Stripe they pay by card in the Stripe Payment Element; with PayPal they pay with PayPal.
+
+Our reading: the buyer confirms twice, once on the terms in the AWS widget and once in the provider's own payment step. That is one more screen than a stored-card one-click checkout, and the price of keeping card details and the approval record away from the agent.
+
+## Which Capture Strategies Does It Support?
+
+The capture strategy decides when funds are collected and whether the buyer has to be present. AWS documents three:
+
+| Strategy | Buyer present? | What happens | Providers |
+|---|---|---|---|
+| INSTANT | Yes, at payment | Charge now; authorising ends in CAPTURED | Amazon Pay, Stripe, PayPal |
+| FUTURE | Yes, at payment | Authorise now, capture later (pre-orders, ship-then-charge) | Amazon Pay, Stripe, PayPal |
+| SETUP | Only to approve and save a method | Charge the saved method later without the buyer present | Stripe only |
+
+Partial capture depends on the provider. AWS's [authorise and capture guide](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-agentic-commerce-authorize-capture.html) allows one final capture per Amazon Pay charge, several partial captures on PayPal, and partial capture on Stripe, where more than one capture needs Stripe multicapture on the account.
+
+A payment intent can also be set to an "up to" amount. In that case the widget shows the total as a maximum, and the buyer approves charges up to that figure. Payment intents support **USD and EUR** only, and the provider account must accept the currency. Amazon Pay charges in the merchant account's ledger currency, so euro payments need an Amazon Pay merchant account in the EU region.
+
+Connectors run in five AWS Regions: US East (N. Virginia), US East (Ohio), US West (Oregon), Europe (Ireland) and Europe (Paris).
+
+## What Does Buyer Approval Prove, and What Does It Not?
+
+**Buyer approval** is the feature most likely to be misread. The [buyer approval documentation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-buyer-approval.html) is direct about it: "Buyer approval fixes the terms of a payment. It doesn't authenticate the buyer."
+
+What the approval does guarantee is narrow and useful. The widget reads the merchant, line items and total from the stored payment intent, so neither the merchant's page nor the agent can change what the buyer sees. When the buyer approves, AgentCore records a signed **payment mandate** bound to that version of the intent; if the terms change, the approval no longer applies. Each approval works once, and the clock is short:
+
+| Window | Limit |
+|---|---|
+| Buyer opens the approval link | 5 minutes |
+| Buyer decides once the widget opens | 15 minutes |
+| Merchant starts checkout after approval | 15 minutes |
+
+What it does not guarantee is that the buyer, or any person, approved. The approval URL carries a bearer credential, and AWS warns that any client holding it can confirm the approval. The widget refuses to start in browsers driven by automation software such as WebDriver, Playwright or Puppeteer, and the Approve button stays disabled until the buyer has seen each detail. AWS says those checks "raise the cost of automated approval. They don't prevent it."
+
+Our reading: the mandate is evidence of what was shown and accepted, not of who accepted it. AWS's own answer for proof of identity is to authenticate the buyer before showing the widget, through a site sign-in, the provider's own buyer authentication, or a verified identity token on the payment manager. Merchants planning to rely on the signed record in a dispute should read it as proof of terms, and keep their sign-in and provider-side checks as the proof of person.
+
+## Who Handles Refunds, Disputes and Fees?
+
+The merchant does, through the same provider relationship it has today. AWS's guide says refunds and disputes "go from your payment service provider to your own webhook. AgentCore payments doesn't relay them." AgentCore adds no new dispute channel; chargebacks stay between the merchant and its provider.
+
+On cost, the [AgentCore pricing page](https://aws.amazon.com/bedrock/agentcore/pricing/) states that "AgentCore payments APIs for agentic commerce are available at no additional charge." Creating intents, requesting approval, authorising and capturing carry no AgentCore payments fee; Stripe, PayPal or Amazon Pay charge their normal processing fees, paid directly to them. The no-charge line covers the payment APIs only. The rest of AgentCore is billed by use on the same pricing page: Runtime for the CPU and memory an agent consumes, Gateway per operation, Policy per authorisation request, and observability through CloudWatch.
+
+AWS does not say in the announcement whether the commerce feature is in preview or generally available. The page says only that it "is available in" the five Regions listed above.
+
+## How Is This Different From Third-Party Shopping Agents?
+
+AgentCore payments is built for **the merchant's own agent**. AWS's use-case description is a "merchant's shopping agent" that builds the cart and takes payment through the merchant's own account, with the cart built from the merchant's catalogue and prices rather than from model output. The integration rules tell merchants to scope each agent session to one signed-in buyer and to show the widget in a dedicated checkout step on their own site.
+
+That is a different job from an outside agent shopping a merchant's store on a consumer's behalf, the pattern behind [ChatGPT's wallet](/news-insights/chatgpt-wallet-ai-agent-payments-merchants) and [Walmart's Agent Gateway](/news-insights/walmart-agent-gateway-meta-muse-ai-shopping-agents). With AgentCore, the agent belongs to the seller, the approval happens on the seller's page, and a browser agent cannot complete the approval step for the buyer because the widget will not run under automation.
+
+## What About Agents That Pay for Things Themselves?
+
+The commerce feature is the second half of AgentCore payments. AWS first put the service into [preview on 7 May 2026](https://aws.amazon.com/about-aws/whats-new/2026/04/amazon-bedrock-agentcore-payments-preview/) for the opposite direction: agents paying for paid APIs, MCP servers and web content with stablecoin micropayments over [x402](/news-insights/x402-protocol-how-machine-to-machine-payments-work), with wallets from Coinbase (CDP) and Stripe (Privy).
+
+The current overview lists both directions under one Payment Manager, with credential storage in AgentCore Identity and logs in Amazon CloudWatch. The resource side now names x402 and the Machine Payments Protocol (MPP), can pay AWS Marketplace sellers through AWS Billing, and exposes a Coinbase x402 Bazaar MCP server with more than 10,000 pay-per-use endpoints. Its built-in budget controls, a maximum spend and expiry per payment session, apply to stablecoin wallet and AWS Billing payments only, according to the overview.
+
+## What Should Merchants Check Before Building on It?
+
+The integration rules in AWS's documentation double as a reference set for any agent checkout, on AWS or not:
+
+* **Keep money-moving calls away from the agent.** Approval links, checkout start, authorisation and capture run in the merchant backend; the agent's tools return only an intent ID and status.
+* **Build carts from your own catalogue.** Prices and line items come from merchant systems, never from what the model writes.
+* **Bind the session to a signed-in buyer.** The user ID comes from the buyer's session, not from model output.
+* **Block approval URLs in the agent's own tools.** AWS tells merchants to block the approval links and API in the agent's browser and HTTP tools.
+* **Plan for currency and Region limits.** USD and EUR only, five Regions, and SETUP on Stripe only.
+* **Keep dispute handling where it is.** Refund and dispute events still arrive from the provider, so existing chargeback processes carry over unchanged.
+
+Rather than build a new payment rail, AWS wraps the processors merchants already use in a consent record and a strict separation between what an agent may ask for and what only the merchant's servers may do.`,
+    faqs: [
+        {
+            question: "What is AWS AgentCore payments?",
+            answer: "AWS AgentCore payments is a managed service in Amazon Bedrock AgentCore that lets AI agents make and accept payments. Since 29 November 2026 it lets a merchant's shopping agent take a buyer's payment through the merchant's own Stripe, PayPal or Amazon Pay account, with a hosted buyer approval step."
+        },
+        {
+            question: "Which payment providers does AgentCore payments support for checkout?",
+            answer: "AgentCore payments supports Amazon Pay, Stripe and PayPal for agentic commerce checkout. Buyers pay with their Amazon account, by card in the Stripe Payment Element, or with PayPal, and funds go to the merchant's own provider account outside AWS."
+        },
+        {
+            question: "How much does AgentCore payments cost for agentic commerce?",
+            answer: "AgentCore payments charges nothing for agentic commerce APIs. AWS's pricing page says creating payment intents, requesting buyer approval, authorising and capturing carry no additional charge. The payment provider's normal processing fees still apply, and other AgentCore services the agent uses, such as Runtime and Policy, are billed by use."
+        },
+        {
+            question: "Does AgentCore payments buyer approval verify who the buyer is?",
+            answer: "No, AgentCore payments buyer approval fixes the terms of a payment but does not authenticate the buyer. AWS advises merchants that need proof of a specific person to sign the buyer in, use the provider's own buyer authentication, or use a verified identity token before showing the approval widget."
+        },
+        {
+            question: "Who is the merchant of record with AgentCore payments?",
+            answer: "The merchant remains the merchant of record with AgentCore payments. Payments run through the merchant's existing provider, and refunds and disputes go from that provider to the merchant's own webhook; AgentCore payments does not relay them."
+        },
+        {
+            question: "Can AgentCore payments charge a buyer later?",
+            answer: "Yes, AgentCore payments can charge later in two ways. FUTURE authorises at checkout and captures later, for example when an order ships, on all three providers; SETUP saves a payment method to charge without the buyer present, on Stripe only."
+        },
+        {
+            question: "Which currencies and Regions does AgentCore payments checkout support?",
+            answer: "AgentCore payments checkout supports USD and EUR. Connectors run in US East (N. Virginia), US East (Ohio), US West (Oregon), Europe (Ireland) and Europe (Paris), and euro payments through Amazon Pay need an EU-region Amazon Pay merchant account."
+        }
+    ]
+},
 ];
