@@ -7828,4 +7828,143 @@ Finally, much of the published evidence comes from companies that sell measureme
         }
     ]
 },
+{
+    id: "71",
+    slug: "lithic-strata-visa-intelligent-commerce-agent-payments",
+    title: "Lithic Strata Brings Visa Intelligent Commerce to Card Programs",
+    category: "Agentic Payments",
+    categoryPage: "/agentic-payments",
+    relatedSlugs: [
+        "what-is-network-tokenization",
+        "know-your-agent-kya-framework-visa-mastercard-ant",
+        "what-are-ai-shopping-agents"
+    ],
+    date: "2026-12-11T09:08:00Z",
+    dateModified: "2026-12-11T09:08:00Z",
+    author: "AIV Research Desk",
+    readTime: "7 min read",
+    image: "/images/insights/lithic-strata-visa-intelligent-commerce-agent-payments.webp",
+    imageAlt: "Abstract blue curved wall surfaces with a diagonal shadow and a narrow band of white light",
+    excerpt: "Lithic Strata gives AI agents single-use Visa tokens capped to each purchase. How it works, the Visa Intelligent Commerce limits, and who carries the risk.",
+    reverifyTriggers: [
+        "Lithic Strata leaves private beta or becomes available outside the US",
+        "Lithic adds a second network (for example Mastercard Agent Pay) to Strata",
+        "Lithic publishes Strata pricing or names live card programs",
+        "Visa changes Section 4.1.23.10 (Cardholder Responsibility) or the Agentic Payment Enabler rules in a new edition of the Visa Rules",
+        "Visa changes the Visa Intelligent Commerce token, mandate or cryptogram limits in its developer documentation"
+    ],
+    content: `**Lithic Strata** is a control layer from the card issuer processor Lithic that lets fintech card programs give AI agents single-use, tokenized Visa credentials capped to the limits of one purchase. Lithic announced on 8 December 2026 that Strata uses **Visa Intelligent Commerce** for tokenization and is in private beta for eligible US Visa card programs. Under Visa's rules the cardholder stays responsible for what the agent buys, so for card programs the authorization controls matter more than the agent's instructions.
+
+## What Did Lithic Announce on 8 December?
+
+Lithic described Strata in its [Business Wire release](https://www.financialcontent.com/article/bizwire-2026-12-8-lithic-enables-ai-agent-payments-powered-by-visa-intelligent-commerce) as "the control layer for issuing, authorizing, and disputing agentic payments". Programs on Lithic can issue a card and request tokenized payment credentials for AI agents at the same time. Customers authorize an agent to buy within set limits without sharing their underlying card details, and card programs keep their existing authorization and fraud controls.
+
+Lithic first set out the Strata approach in a [product post on 10 November 2026](https://www.lithic.com/blog/lithic-strata-layered-controls-for-agent-payments). The December release adds the Visa Intelligent Commerce integration and the private beta. It names no live card programs, gives no pricing and gives no date for general availability.
+
+Robin Gandhi, Lithic's chief product officer, framed the problem in the release: "Card payments have always been built around the assumption that a person is initiating a purchase." Rubail Birwadker, Visa's global head of growth, said "trust has to remain at the center of every transaction."
+
+## How Does a Lithic Strata Agent Payment Work?
+
+**A Strata payment** is controlled on the issuing side by four parties: the customer, the card program's platform, Lithic and Visa. The release sets out the sequence, and Lithic's November post adds the fallback when a merchant does not take the token.
+
+| Step | Who acts | What happens |
+|---|---|---|
+| 1 | Customer | Authorizes an agent to make a purchase within set limits |
+| 2 | Card program platform | Requests a single-use payment credential through Lithic's API |
+| 3 | Lithic and Visa | Lithic handles tokenization with Visa; the agent receives a token usable only within that purchase's limits |
+| 4 | Visa | Reviews the purchase against those limits |
+| 5 | Card program | Applies Lithic's multivariate rule sets to control spend based on the buyer's intent |
+| 6 | Fallback | If a merchant does not accept the token, a single-use virtual card can be issued for that purchase |
+
+Lithic's November post describes two ways to deliver this. In the first, a **staged wallet**, the customer's stored cards are converted into network agent tokens at the moment of purchase. In the second, the platform issues each customer a dedicated agent card funded by a wallet balance or credit, and each purchase gets its own single-use token. The post says network agent token acceptance is "not yet universal", which is why the virtual card fallback exists.
+
+## What Is Visa Intelligent Commerce?
+
+**Visa Intelligent Commerce** is Visa's program for letting AI agents pay with Visa credentials. Visa unveiled it in San Francisco on [30 April 2025](https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.21361.html), describing a system that "Replaces card details with tokenized digital credentials" and lets consumers set spending limits and conditions for agent transactions. Strata is one route into that program for card programs that do not want to integrate with Visa directly.
+
+The Visa Rules also fix what an agent may not do with those credentials. An Agentic Payment Provider must not run an Agentic Transaction in a card-present environment, must not combine several Agentic Transactions into one, and must obtain a token from Visa or an Agentic Payment Enabler when it uses a stored credential. For repeat purchases, Visa requires the cardholder's consent to future transactions and an acknowledgement that the agent will keep buying until the cardholder changes or cancels the instruction, or it expires.
+
+## What Is a Visa Agent Enabler?
+
+**A Visa Agent Enabler** is a company that connects downstream agent providers to Visa Intelligent Commerce so they do not each integrate with Visa. Visa's [developer documentation](https://developer.visa.com/capabilities/visa-intelligent-commerce) separates two roles. An Agent Provider is "a single branded agent" acting as token requestor. An Agent Enabler acts as token requestor and token service provider, handling identifier mapping, onboarding and certification for many downstream Agent Providers, which "do not hold their own TRID" (token requestor ID).
+
+Lithic says it is both the issuer processor and a Visa Agent Enabler. That is the commercial point of the release: a fintech that already runs its card program on Lithic can reach Visa Intelligent Commerce through Lithic's API instead of building its own Visa integration.
+
+Visa's public rulebook uses a related term. The [Visa Core Rules and Visa Product and Service Rules](https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf) (24 October 2026 edition) define an **Agentic Payment Enabler** as an entity connected to Visa that enables an Agentic Payment Provider to initiate Agentic Transactions, and that "does not engage Cardholders directly nor submit Transactions on their behalf." Enablers must enroll in Visa Intelligent Commerce, register with Visa, hold a contract with each provider that lets them terminate it immediately for good cause, and comply with PCI DSS. The release uses the developer-documentation term and does not say which rulebook category Lithic is registered under.
+
+## What Limits Does Visa Intelligent Commerce Put on Agent Tokens?
+
+Visa's [Visa Intelligent Commerce concepts page](https://developer.visa.com/docs/visa-intelligent-commerce/concepts) publishes the hard limits that sit underneath any enabler, including Lithic. These are the constraints a card program inherits.
+
+| Constraint | Visa's published limit |
+|---|---|
+| Tokens per consumer | Maximum 50 per consumerId; enablers are expected to monitor this and delete unneeded tokens |
+| Mandates per instruction | Maximum 10; more requires a new instruction ID |
+| Changing an instruction | No modify endpoint; the agent cancels the instruction and creates a new one |
+| Cryptograms per token | Maximum 15 in a rolling 24-hour window |
+| Default intent expiry | 30 days in the US |
+| Identity checks | Identification and verification required for all tokens used in Visa Intelligent Commerce |
+| Restricted merchants | Transactions for restricted Merchant Category Codes must not be submitted |
+
+The spending check is aggregate, not per transaction only. Visa says it "sums all transactions and mandates on the instructionId (including prior transactions)" and confirms the total does not exceed the decline threshold. For a mandate tied to a merchant, Visa also checks the merchant name against any preferred merchant name and that the single transaction amount stays under that mandate's threshold.
+
+## Why Is a Mandate a Record Rather Than a Guardrail?
+
+It is tempting to treat the agent's instructions as the control. Lithic's own November post disagrees: mandates record the authorized amount and descriptive data, but "they do not actually stop an agent from doing something it should not." Their value, in Lithic's words, is giving disputes "a clear record by which to litigate the claim."
+
+The enforcement happens at authorization, in two places:
+
+* **Visa's threshold check** on the instruction and mandate, as published in the Visa Intelligent Commerce documentation.
+* **The card program's own rules**, which in Lithic's case is its Authorization Intelligence engine: conditions on merchant category, country, amount and risk score, velocity limits, challenges for irregular spend, and custom code rules scoped to a card, account or tagged group.
+
+This matters because of who carries the outcome. Section 4.1.23.10 of the Visa Rules states: "A Cardholder is responsible for any actions taken by an Agentic Payment Provider as part of an Agentic Transaction as if the Cardholder initiated the Transaction." An agent purchase inside the limits is, for Visa's purposes, the cardholder's purchase. Visa's dispute rules also list login IDs for an Agentic Payment Provider among the data a merchant can match between a disputed transaction and earlier undisputed ones. A card program that sets loose limits is setting the customer's exposure, not just the agent's.
+
+## What Does Lithic Strata Mean for Fintechs and Merchants?
+
+**For fintech card programs**, Strata turns agent payments into a feature of the existing issuing stack. The release frames the gain as reaching Visa Intelligent Commerce without building their own Visa integration; Gandhi's quote adds "without having to build the underlying infrastructure themselves." Lithic's November post lists the funding options: debit against a pre-funded balance, debit linked to a bank account, or credit for platforms "willing to take on more risk and operational work". The trade-off is that the controls are only as tight as the rules the program writes; Lithic's post itself places the protection in authorization rules rather than in the mandate.
+
+**For merchants**, Visa's rules define an Agentic Transaction as one where the agent passes the payment credential to the merchant, "for the Merchant to complete the Transaction with the Merchant's Acquirer". Agent providers are not treated as merchants and take no part in authorization, clearing or settlement. A merchant that does not accept the agent token may still receive the purchase as an ordinary card payment on a single-use virtual card, under Lithic's fallback model, which Lithic says "works at any merchant that accepts a card."
+
+## What Is Still Unknown?
+
+| Question | Status as of 11 December 2026 |
+|---|---|
+| Pricing | Not disclosed in the release or the November post |
+| General availability date | Not given; private beta for eligible US Visa card programs |
+| Live card programs or agents | None named |
+| Other networks | The November post names Mastercard Agent Pay only as an example of network agent tokens; the release covers Visa only |
+| Regions outside the US | Not stated |
+
+The useful part of this launch is the plumbing it exposes, not the beta itself. Agent payment safety on cards is being built from network token limits and issuer authorization rules, while the rulebook keeps liability with the cardholder. Teams evaluating agent checkout should look at what their issuer or processor checks at authorization before they look at what the agent is told. For background, see the explainers on [network tokenization](/news-insights/what-is-network-tokenization) and [Know Your Agent frameworks](/news-insights/know-your-agent-kya-framework-visa-mastercard-ant).`,
+    faqs: [
+        {
+            question: "What is Lithic Strata?",
+            answer: "Lithic Strata is Lithic's control layer for issuing, authorizing and disputing AI agent payments. It lets card programs give agents single-use, tokenized Visa credentials that work only within the limits set for a purchase, using Visa Intelligent Commerce for tokenization. Lithic announced the Visa integration on 8 December 2026."
+        },
+        {
+            question: "Is Lithic Strata available now?",
+            answer: "Lithic Strata is in private beta for eligible US Visa card programs on Lithic's platform. Lithic has not given a general availability date or published pricing, and has not named live card programs."
+        },
+        {
+            question: "What does it mean that Lithic is a Visa Agent Enabler?",
+            answer: "A Visa Agent Enabler connects downstream agent providers to Visa Intelligent Commerce so they do not each integrate with Visa. In Visa's developer documentation an enabler acts as token requestor and token service provider, and downstream providers do not hold their own token requestor ID. Lithic's card programs reach Visa Intelligent Commerce through Lithic's API."
+        },
+        {
+            question: "How does Visa Intelligent Commerce limit what an AI agent can spend?",
+            answer: "Visa Intelligent Commerce checks agent spending at the instruction level. Visa sums all transactions and mandates on an instruction, including prior ones, and declines if the total exceeds the decline threshold. Published limits include 50 tokens per consumer, 10 mandates per instruction and 15 cryptograms per token in a rolling 24 hours."
+        },
+        {
+            question: "Who is responsible if an AI agent makes a purchase on a Visa card?",
+            answer: "Under the Visa Rules, the cardholder is responsible. Section 4.1.23.10 states that a cardholder is responsible for any actions taken by an Agentic Payment Provider as part of an Agentic Transaction as if the cardholder initiated it, which is why issuer-side authorization limits matter."
+        },
+        {
+            question: "Does a mandate stop an AI agent from overspending?",
+            answer: "No, a mandate on its own does not stop an agent; Lithic's own product post says mandates do not actually stop an agent from doing something it should not. The mandate is a record for disputes. Enforcement comes from Visa's threshold checks and the card program's authorization rules."
+        },
+        {
+            question: "What happens if a merchant does not accept an agent token?",
+            answer: "Under Lithic's described model, a single-use virtual card can be issued for that purchase instead. Lithic says network agent token acceptance is not yet universal, so the virtual card acts as a fallback that works at merchants that accept cards."
+        }
+    ]
+},
 ];
