@@ -46,7 +46,8 @@ export const ImageStrip = () => {
             <div
                 ref={trackRef}
                 className="flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-smooth [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
-                style={{ paddingLeft: 'max(1rem, calc((100vw - 1536px) / 2 + 1.5rem))', paddingRight: 'max(1rem, calc((100vw - 1536px) / 2 + 1.5rem))' }}
+                // scroll-padding matches padding so the first image is on its snap point at load (no load-time snap scroll; see InfluencerCarousel).
+                style={{ paddingLeft: 'max(1rem, calc((100vw - 1536px) / 2 + 1.5rem))', paddingRight: 'max(1rem, calc((100vw - 1536px) / 2 + 1.5rem))', scrollPaddingLeft: 'max(1rem, calc((100vw - 1536px) / 2 + 1.5rem))', scrollPaddingRight: 'max(1rem, calc((100vw - 1536px) / 2 + 1.5rem))' }}
             >
                 {images.map((img, i) => (
                     <div
