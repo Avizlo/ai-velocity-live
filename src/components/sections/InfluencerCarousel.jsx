@@ -62,7 +62,10 @@ export const InfluencerCarousel = () => {
             <div
                 ref={scrollContainerRef}
                 className="flex gap-4 md:gap-6 overflow-x-auto snap-x snap-mandatory pb-4 scroll-smooth [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
-                style={{ paddingLeft: 'max(1.5rem, calc((100vw - 1536px) / 2 + 3rem))' }}
+                // scroll-padding must match padding-left: without it the first card sits off its
+                // snap point and the browser snaps the track on load. Chrome treats that scroll as
+                // the end of LCP measurement, which left the home page with no LCP (PSI 2026-12-11).
+                style={{ paddingLeft: 'max(1.5rem, calc((100vw - 1536px) / 2 + 3rem))', scrollPaddingLeft: 'max(1.5rem, calc((100vw - 1536px) / 2 + 3rem))' }}
             >
                 {/* Image 1 */}
                 <div className="relative aspect-[4/3] w-[85vw] md:w-[45vw] lg:w-[28vw] shrink-0 snap-start rounded-card overflow-hidden bg-charcoal/5">
