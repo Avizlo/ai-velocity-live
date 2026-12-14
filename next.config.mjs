@@ -7,6 +7,8 @@ const nextConfig = {
     },
     images: {
         formats: ['image/avif', 'image/webp'],
+        // Largest is 2560: no source image is wider, so 3840 only upscaled (and was slow to generate).
+        deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 2560],
         minimumCacheTTL: 31536000, // 1 year — optimized images cached aggressively
         remotePatterns: [],
     },

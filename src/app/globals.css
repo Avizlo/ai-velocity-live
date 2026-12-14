@@ -87,3 +87,72 @@
   }
   .hero-fade { animation: none !important; transform: none !important; }
 }
+
+/* Layered home hero (HeroLayered.jsx). Plate, then H1, then the model cutout.
+   Static by default; scroll motion only where scroll-driven animations exist and
+   the user has not asked for reduced motion. Transform/opacity only. */
+.hero-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+img.hero-layer {
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.hero-layered {
+  background: var(--hero-ph-m) 50% 30% / cover no-repeat, #1A1A1A;
+}
+@media (min-width: 768px) {
+  .hero-layered { background-image: var(--hero-ph-d); }
+}
+.hero-plate { z-index: 0; }
+.hero-model { z-index: 20; transform-origin: 50% 100%; }
+.hero-title-wrap {
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding: 0 1.5rem;
+  top: 15%;
+  bottom: auto;
+  height: auto;
+}
+.hero-title {
+  font-size: clamp(3.6rem, 19vw, 7rem);
+  text-align: center;
+}
+@media (min-width: 768px) {
+  .hero-title-wrap {
+    justify-content: flex-start;
+    padding: 0 3rem;
+    top: 20%;
+    max-width: 1536px;
+    margin: 0 auto;
+  }
+  .hero-title {
+    font-size: clamp(5rem, 14vw, 15rem);
+    text-align: left;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-plate, .hero-model, .hero-title-wrap, .hero-sub {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100svh;
+    }
+    .hero-plate { animation-name: heroPlate; }
+    .hero-model { animation-name: heroModel; }
+    .hero-title-wrap { animation-name: heroTitle; }
+    .hero-sub { animation-name: heroSub; }
+  }
+}
+@keyframes heroPlate { to { transform: translateY(14%) scale(1.08); } }
+@keyframes heroModel { to { transform: translateY(4%) scale(1.06); } }
+@keyframes heroTitle { to { transform: translateY(22vh); opacity: 0.5; } }
+@media (min-width: 768px) {
+  @keyframes heroTitle { to { transform: translate(7vw, 30vh); opacity: 0.6; } }
+}
+@keyframes heroSub { to { transform: translateY(-4vh); opacity: 0; } }

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Hero } from '@/components/sections/Hero';
+import { HeroLayered } from '@/components/sections/HeroLayered';
 import { GsapPageWrapper } from '@/components/ui/GsapPageWrapper';
 import { InfluencerCarousel } from '@/components/sections/InfluencerCarousel';
 import { FAQ } from '@/components/sections/FAQ';
@@ -109,7 +109,7 @@ export default function Home() {
     return (
         <main className="bg-cloud-dancer">
             {/* 1. Hero */}
-            <Hero />
+            <HeroLayered />
 
             {/* 2–9. All Animated Sections — GsapPageWrapper directly, matching landing pages */}
             <GsapPageWrapper className="gap-16 lg:gap-24">
