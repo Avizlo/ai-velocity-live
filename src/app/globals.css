@@ -90,7 +90,11 @@
 
 /* Layered home hero (HeroLayered.jsx). Plate, then H1, then the model cutout.
    Static by default; scroll motion only where scroll-driven animations exist and
-   the user has not asked for reduced motion. Transform/opacity only. */
+   the user has not asked for reduced motion. Transform/opacity only.
+   Rest state: headline whole and readable. Scroll: it slides behind the model. */
+.hero-layered {
+  background: var(--hero-ph-m) 50% 30% / cover no-repeat, #1A1A1A;
+}
 .hero-layer {
   position: absolute;
   inset: 0;
@@ -101,39 +105,36 @@ img.hero-layer {
   object-fit: cover;
   object-position: 50% 30%;
 }
-.hero-layered {
-  background: var(--hero-ph-m) 50% 30% / cover no-repeat, #1A1A1A;
-}
-@media (min-width: 768px) {
-  .hero-layered { background-image: var(--hero-ph-d); }
-}
 .hero-plate { z-index: 0; }
 .hero-model { z-index: 20; transform-origin: 50% 100%; }
 .hero-title-wrap {
   z-index: 10;
   display: flex;
   justify-content: center;
-  padding: 0 1.5rem;
-  top: 15%;
+  padding: 0 1rem;
+  top: 25%;
   bottom: auto;
   height: auto;
 }
 .hero-title {
-  font-size: clamp(3.6rem, 19vw, 7rem);
+  font-size: clamp(3.2rem, 16vw, 6.5rem);
   text-align: center;
 }
+.hero-sub { bottom: 2.5rem; }
 @media (min-width: 768px) {
+  .hero-layered { background-image: var(--hero-ph-d); }
   .hero-title-wrap {
     justify-content: flex-start;
-    padding: 0 3rem;
-    top: 20%;
-    max-width: 1536px;
+    padding: 0 4vw;
+    top: 19%;
+    max-width: 1920px;
     margin: 0 auto;
   }
   .hero-title {
-    font-size: clamp(5rem, 14vw, 15rem);
+    font-size: clamp(4.5rem, 10.5vw, 12rem);
     text-align: left;
   }
+  .hero-sub { bottom: auto; top: 62%; padding: 0 4vw; max-width: 1920px; }
 }
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -145,14 +146,14 @@ img.hero-layer {
     }
     .hero-plate { animation-name: heroPlate; }
     .hero-model { animation-name: heroModel; }
-    .hero-title-wrap { animation-name: heroTitle; }
-    .hero-sub { animation-name: heroSub; }
+    .hero-title-wrap { animation-name: heroTitle; animation-range: 0 35svh; animation-timing-function: ease-out; }
+    .hero-sub { animation-name: heroSub; animation-range: 0 20svh; }
   }
 }
 @keyframes heroPlate { to { transform: translateY(14%) scale(1.08); } }
 @keyframes heroModel { to { transform: translateY(4%) scale(1.06); } }
-@keyframes heroTitle { to { transform: translateY(22vh); opacity: 0.5; } }
+@keyframes heroTitle { to { transform: translateY(8vh); } }
+@keyframes heroSub { to { transform: translateY(-3vh); opacity: 0; } }
 @media (min-width: 768px) {
-  @keyframes heroTitle { to { transform: translate(7vw, 30vh); opacity: 0.6; } }
+  @keyframes heroTitle { to { transform: translate(9vw, 12vh); } }
 }
-@keyframes heroSub { to { transform: translateY(-4vh); opacity: 0; } }

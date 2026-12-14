@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { getImageProps } from 'next/image';
 import { HERO_PH_DESKTOP, HERO_PH_MOBILE } from '@/lib/heroPlaceholders';
 
@@ -44,7 +45,7 @@ export const HeroLayered = () => {
                 <h1 className="hero-title font-serif italic tracking-tight leading-[0.86]">
                     <span
                         className="block font-light"
-                        style={{ WebkitTextStroke: '1.5px rgba(192, 233, 203, 0.85)', WebkitTextFillColor: 'transparent' }}
+                        style={{ WebkitTextStroke: '2px #c0e9cb', WebkitTextFillColor: 'transparent' }}
                     >
                         Agentic
                     </span>
@@ -60,10 +61,16 @@ export const HeroLayered = () => {
             {/* Bottom fade keeps the subtitle readable and blends into the next section */}
             <div className="absolute inset-x-0 bottom-0 h-[38%] z-[25] pointer-events-none bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent" aria-hidden="true" />
 
-            <div className="hero-sub absolute z-30 bottom-10 md:bottom-14 left-0 right-0 px-6 md:px-12 max-w-screen-2xl mx-auto">
-                <p className="max-w-md text-sm md:text-base text-white/85 font-mono leading-relaxed tracking-wide">
+            <div className="hero-sub absolute z-30 left-0 right-0 px-6 mx-auto">
+                <p className="max-w-md text-sm md:text-base text-white/90 font-mono leading-relaxed tracking-wide">
                     Agentic Commerce. Marketing. Payments. Discovery. Autonomous systems for the AI economy.
                 </p>
+                <Link
+                    href="/news-insights"
+                    className="mt-6 inline-flex items-center min-h-[44px] font-mono text-xs uppercase tracking-widest text-electric-mint border-b border-electric-mint/50 hover:text-white hover:border-white transition-colors"
+                >
+                    Read the latest analysis
+                </Link>
             </div>
         </section>
     );
