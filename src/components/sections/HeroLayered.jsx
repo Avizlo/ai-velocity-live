@@ -59,7 +59,7 @@ export const HeroLayered = () => {
             </picture>
 
             {/* Bottom fade keeps the subtitle readable and blends into the next section */}
-            <div className="absolute inset-x-0 bottom-0 h-[38%] z-[25] pointer-events-none bg-gradient-to-t from-charcoal via-charcoal/40 to-transparent" aria-hidden="true" />
+            <div className="absolute inset-x-0 bottom-0 h-[45%] md:h-[38%] z-[25] pointer-events-none bg-gradient-to-t from-charcoal via-charcoal/60 md:via-charcoal/40 to-transparent" aria-hidden="true" />
 
             <div className="hero-sub absolute z-30 left-0 right-0 px-6 mx-auto">
                 <p className="max-w-md text-sm md:text-base text-white/90 font-mono leading-relaxed tracking-wide">
