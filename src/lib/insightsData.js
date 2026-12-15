@@ -7967,4 +7967,189 @@ The useful part of this launch is the plumbing it exposes, not the beta itself. 
         }
     ]
 },
+{
+    id: "72",
+    slug: "what-is-mastercard-verifiable-intent",
+    title: "What Is Mastercard Verifiable Intent? Proof of What You Approved",
+    category: "Agentic Payments",
+    categoryPage: "/agentic-payments",
+    relatedSlugs: [
+        "know-your-agent-kya-framework-visa-mastercard-ant",
+        "what-is-network-tokenization",
+        "what-are-ai-shopping-agents"
+    ],
+    date: "2026-12-15T07:16:00Z",
+    dateModified: "2026-12-15T07:16:00Z",
+    author: "AIV Research Desk",
+    readTime: "10 min read",
+    image: "/images/insights/what-is-mastercard-verifiable-intent.webp",
+    imageAlt: "Close-up of steel chain links crossing in the foreground, with a blurred second chain rising behind them against a dark background",
+    excerpt: "Mastercard Verifiable Intent is an open spec that proves what a user let an AI agent buy. How its three signed layers work, who checks them, and its limits.",
+    content: `**Mastercard Verifiable Intent** is an open specification for proving what a person authorised an AI agent to buy. It packages the user's identity, the limits they set and the agent's final checkout into a chain of signed credentials that a merchant and a payment network can each verify, while each sees only the parts it needs. Co-developed with Google and published on 5 March 2026, it is still a Draft v0.1 standard: it produces evidence of authorisation for checkout and disputes, but it does not decide who carries the loss when an agent buys the wrong thing.
+
+## What Is Verifiable Intent?
+
+Verifiable Intent (VI) is a credential format, not a payment network, wallet or app. Mastercard introduced it on [5 March 2026](https://www.mastercard.com/us/en/news-and-trends/stories/2026/verifiable-intent.html) in a post by Pablo Fourez, its Chief Digital Officer, describing "a new open, standards-based trust layer for agentic commerce" built with Google. According to Mastercard, VI "creates a tamper-resistant record of what a user authorized when an AI agent acts on their behalf."
+
+The specification is published on [GitHub](https://github.com/agent-intent/verifiable-intent) under the Apache 2.0 licence, with documentation at [verifiableintent.dev](https://verifiableintent.dev). Its README defines VI as "a layered SD-JWT credential format that creates a tamper-evident chain providing cryptographic evidence that an AI agent's actions were within the scope delegated by a human user." The same page gives its status as "Draft (v0.1). Maintained by Mastercard; open to multi-stakeholder contribution."
+
+**SD-JWT** (Selective Disclosure JSON Web Token) is the building block. It is a signed token whose individual claims can be revealed to one party and withheld from another, which is how VI lets the merchant see the basket while the payment network sees the payment details. The README states that VI uses "no novel cryptography", relying on the existing SD-JWT, JWS and JWK standards plus [RFC 7800](https://www.rfc-editor.org/rfc/rfc7800) key confirmation.
+
+## What Problem Does Verifiable Intent Solve?
+
+Verifiable Intent solves the loss of a visible buying decision. When a shopper taps a card or clicks buy, every party can see that a person chose that purchase. When an agent buys on the shopper's behalf, Mastercard's announcement notes, "intent becomes less visible at the moment of transaction, even as it becomes more important to verify."
+
+The specification's README sets out who carries which risk when there is no proof of what the user approved:
+
+| Party | Risk named in the VI specification |
+|---|---|
+| User | The agent overspends, selects the wrong products, or transacts with untrusted merchants |
+| Merchant | More chargebacks from unauthorised agent transactions, and no proof the agent was authorised |
+| Payment network | Ambiguous dispute liability: who authorised the transaction? |
+| Credential provider | Credentials misused by agents acting outside the scope the user granted |
+| Agent platform | Liability for agent actions without a provable chain of authorisation |
+
+## How Does Verifiable Intent Work?
+
+Verifiable Intent works as a chain of up to three signed layers, each bound to the key of the party below it. The [specification overview](https://github.com/agent-intent/verifiable-intent/blob/main/spec/README.md) gives each layer an issuer, a payload and a recommended lifetime:
+
+| Layer | Signed by | What it carries | Typical lifetime |
+|---|---|---|---|
+| L1 | Credential provider | The user's identity claims, card scheme and last four digits, and the user's public key | About 1 year |
+| L2 | The user | Mandates: either the final checkout and payment values, or constraints plus the agent's key | About 15 minutes (Immediate) or 24 hours to 30 days (Autonomous) |
+| L3a and L3b | The agent (Autonomous mode only) | L3a: final payment values, sent to the payment network. L3b: the final checkout, sent to the merchant | About 5 minutes |
+
+Each layer contains **mandates**, signed claims about one aspect of the purchase. A checkout mandate describes what is being bought; a payment mandate describes how it is paid for. Because the two are disclosed separately, the merchant can be shown the checkout mandate while the payment mandate stays hidden, and the reverse for the payment network.
+
+### Immediate Mode vs Autonomous Mode
+
+The specification defines two ways to use the chain, and the difference is whether the agent makes any decisions.
+
+| | Immediate mode | Autonomous mode |
+|---|---|---|
+| Layers | 2 (L1 and L2) | 3 (L1, L2 and L3) |
+| User's role | Reviews and confirms the final values | Sets constraints; the agent acts independently |
+| Agent's role | Forwarding only | Selects products, creates the checkout, signs L3a and L3b |
+| README example | "Buy these 3 tennis balls for $5.99" | "Buy me a racket and some balls under $300 from Tennis Warehouse" |
+
+Mastercard's announcement maps these to the two situations merchants will meet. In human-in-the-loop purchases, VI "confirms the consumer was present, approved the shopping cart, and authorized the transaction." In more autonomous scenarios, it gives merchants enough context "to assess whether additional confirmation is needed" before completing the order.
+
+### What Limits Can a User Set?
+
+The [constraints document](https://github.com/agent-intent/verifiable-intent/blob/main/spec/constraints.md) registers eight constraint types for Autonomous mode mandates:
+
+* **Merchant allowlist**: which merchants the agent may buy from
+* **Product selection**: which line items, and in what quantities
+* **Payee authorisation**: who may be paid
+* **Amount range**: the minimum and maximum for a single transaction
+* **Total budget cap**: cumulative spend across every transaction under the mandate
+* **Merchant-managed recurring payments**: the terms of a subscription the merchant will bill
+* **Agent-managed recurring purchases**: repeat buys the agent may make within a count, budget and date range
+* **Checkout-payment cross-reference**: ties the payment to the exact checkout the agent created
+
+The constraints document describes the purpose plainly: VI converts broad intent ("buy me a tennis racket") into enforceable limits ("from these SKUs, at these merchants, for no more than $300").
+
+## Who Checks a Verifiable Intent Credential?
+
+The merchant and the payment network both verify the credential, each against the parts disclosed to it. Section 5.3 of the specification lists what each must do:
+
+* **The merchant** must verify the L1 signature against the credential provider's published keys, the L2 signature against the user's key, the hash bindings between layers, and that the checkout mandate matches the checkout actually submitted. In Autonomous mode it also verifies the agent's L3b signature. A merchant can hand this to its payment processor or gateway, in which case the requirements apply to that verifier.
+* **The payment network** verifies the same chain, checks that the L3a payment values satisfy the user's L2 constraints, enforces one L3 pair per mandate pair, and tracks cumulative spend against each L2 credential.
+
+Neither check is the final word on the payment. The specification is explicit: "The Payment Network validates the VI credential chain as a pre-authorization step. The final authorization decision rests with the issuing institution."
+
+## How Does Verifiable Intent Relate to AP2, Agent Pay and UCP?
+
+Verifiable Intent is one layer in a stack of agent payment standards, and it is easiest to understand by what it leaves to the others.
+
+**AP2**, Google's Agent Payments Protocol, is the closest relative. Nishant Kaushik, CTO of the FIDO Alliance, summarised the split in a [26 May 2026 post](https://fidoalliance.org/building-the-trust-layer-for-agentic-payments-with-ap2-and-verifiable-intent/): "If AP2 defines how intent is created and shared, Verifiable Intent defines how it is proven." On 28 April 2026 Google [donated AP2 to the FIDO Alliance](https://blog.google/products-and-platforms/platforms/google-pay/agent-payments-protocol-fido-alliance/) and released AP2 v0.2, which Google says "introduces critical updates for autonomous transactions," including "Human Not Present" payments. Google described VI as "a new, AP2-compatible standard co-developed with Mastercard and also being donated to FIDO."
+
+**The FIDO Alliance** now hosts both. Its [28 April 2026 release](https://fidoalliance.org/fido-alliance-to-develop-standards-for-trusted-ai-agent-interactions/) says Mastercard contributed its Verifiable Intent framework, "co-developed with Google and designed to work with AP2", and that specifications for agent-initiated commerce are being developed in its Payments Technical Working Group, "chaired by members from Mastercard and Visa."
+
+**Mastercard Agent Pay** is Mastercard's own programme for agent payments, and the place VI is meant to reach card transactions. Mastercard's March announcement said VI "will be integrated directly into Mastercard Agent Pay's intent APIs" in "the coming months".
+
+**UCP and ACP** are commerce protocols rather than authorisation formats. Mastercard's [developer guide](https://developer.mastercard.com/merchant-cloud/documentation/tutorials-and-guides/agentic-commerce-guide/22/) says VI "is designed to be protocol-agnostic, working with ACP, UCP, AP2, and payment network-specific flows", and verifiableintent.dev lists "Integration mappings for AP2, ACP, and UCP."
+
+Visa takes a different route to the same problem. In [Visa Intelligent Commerce](https://developer.visa.com/docs/visa-intelligent-commerce/concepts), the user's limits are set as mandates on a purchase instruction identified by an instructionId, and Visa checks each credential request against them, rather than relying on a signed credential the agent carries:
+
+| | Mastercard Verifiable Intent | Visa Intelligent Commerce |
+|---|---|---|
+| Where the user's limits live | In a signed L2 credential the agent presents | In mandates on a purchase instruction, up to 10 per instruction |
+| Who checks spend | Merchant and payment network verify the chain; the network tracks cumulative spend per credential | Visa sums all transactions and mandates on the instruction against a decline threshold |
+| Default lifetime | 24 hours to 30 days for an Autonomous L2 | 30-day intent expiration in the US |
+| Openness | Open specification, Apache 2.0, contributed to FIDO | Visa developer APIs |
+
+## What Verifiable Intent Does Not Do
+
+Mastercard's announcement says that, once integrated into Agent Pay, VI sits at the heart of a system providing "clear proof of authorization, accountability, and recourse." The specification itself makes a narrower claim, and the gaps matter to anyone pricing the risk of agent orders.
+
+**It records evidence; it does not settle disputes.** The README lists "dispute resolution" and "regulatory compliance mapping (PCI DSS, PSD2, etc.)" as out of scope. Mastercard's developer guide describes the credential's role in disputes as "cryptographic evidence of what was authorized versus what was executed." Who refunds whom is still decided by network rules and the issuer, not by the credential.
+
+**Not every preference is enforced.** The README separates machine-enforceable constraints (amount, payee, merchant), which are "verified at execution time", from descriptive fields such as product name, brand, colour and size, which "provide informational context." A product constraint that names allowed items can be checked; a preference written as a description is a record of what was asked, not a rule a verifier rejects against.
+
+**A credential cannot yet be revoked at the VI layer.** The specification's security table says "VI-layer credential revocation deferred to future version", leaving revocation to the network's existing controls such as card cancellation and fraud screening. With an Autonomous L2 credential able to run for up to 30 days, a user who changes their mind relies on those controls, not on VI.
+
+**It is still a draft.** The specification files were last changed on 18 April 2026, in two commits, one of them titled "BREAKING: field alignment per AP2 schema updates." With the work now inside a FIDO working group, implementers should expect the format to change again before a 1.0.
+
+## What Should Merchants Do About Verifiable Intent?
+
+For most merchants, Verifiable Intent is likely to arrive through a payment processor rather than as a project of their own. The specification allows verification to be delegated to a processor or gateway, and the companies quoted in Mastercard's announcement include Adyen, Checkout.com, Fiserv, Getnet, Worldpay (now Global Payments), Basis Theory and IBM. Fiserv's Sanjay Saraf said Fiserv is "integrating with Mastercard Agent Pay" to deliver "a new trust layer that helps merchants secure agent-initiated transactions."
+
+Three questions are worth putting to a processor now:
+
+* **Will the processor verify VI credentials on the merchant's behalf, and when?** The answer determines whether any checkout change is needed at all.
+* **Can the checkout produce a signed, stable checkout object?** VI binds the payment to a merchant-signed checkout through a checkout hash, so the checkout the merchant signs has to be the one that gets paid for.
+* **Where will the disclosed mandates be stored?** If the credential is the evidence in a dispute, it needs to be retrievable alongside the order.
+
+None of this changes the case for the groundwork covered in [what AI shopping agents need merchants to expose](/news-insights/what-are-ai-shopping-agents): clean product data and a checkout an agent can complete come first. VI sits on top of the payment credential, which on card networks can be an [agentic network token](/news-insights/what-is-network-tokenization), and alongside agent identity schemes such as the [Know Your Agent framework](/news-insights/know-your-agent-kya-framework-visa-mastercard-ant).
+
+## Is Verifiable Intent Live? Status as of 15 December 2026
+
+| Item | Status | Source |
+|---|---|---|
+| Specification version | Draft v0.1 | GitHub README; Mastercard developer guide ("currently at v0.1") |
+| Latest change to the specification files | 18 April 2026 | GitHub commit history |
+| Standards body | FIDO Alliance Payments Technical Working Group, since 28 April 2026 | FIDO Alliance release |
+| Reference implementation | Python, published with the specification | GitHub |
+| Mastercard Agent Pay integration | Announced 5 March 2026 for "the coming months"; this desk found no Mastercard announcement of general availability | Mastercard |
+
+The practical reading: Verifiable Intent is the most detailed public answer yet to the question of how an agent proves its mandate, and its next version is being worked on in a FIDO group chaired by members from Mastercard and Visa. It is not yet something a merchant can switch on, and when it arrives it will improve the evidence in a dispute rather than remove the dispute.`,
+    reverifyTriggers: [
+        "Verifiable Intent specification leaves Draft v0.1 or FIDO publishes it under a new name or version",
+        "Mastercard announces Verifiable Intent live in Agent Pay intent APIs or on Mastercard Developers",
+        "VI-layer credential revocation added to the specification (security model section 6.1)",
+        "AP2 version after v0.2 changes the mandate schema VI aligns to",
+        "A processor named in the March 2026 announcement confirms merchant-side VI verification"
+    ],
+    faqs: [
+        {
+            question: "What is Mastercard Verifiable Intent?",
+            answer: "Mastercard Verifiable Intent is an open specification for proving what a user authorised an AI agent to buy. It chains signed SD-JWT credentials from the credential provider to the user to the agent, so a merchant can verify the checkout it is paid for and a payment network can verify the payment stayed within the user's limits. Mastercard published it with Google on 5 March 2026, and it is at Draft v0.1."
+        },
+        {
+            question: "Is Verifiable Intent the same as Mastercard Agent Pay?",
+            answer: "No. Verifiable Intent is a credential format for proving user authorisation, while Mastercard Agent Pay is Mastercard's programme for agent payments. Mastercard said in March 2026 that Verifiable Intent would be integrated into Agent Pay's intent APIs in the coming months."
+        },
+        {
+            question: "How is Verifiable Intent different from AP2?",
+            answer: "Verifiable Intent proves user intent, while Google's Agent Payments Protocol (AP2) defines how that intent is created and shared between agents, merchants and payment providers. The FIDO Alliance's CTO summarised it as AP2 defining how intent is created and shared, and Verifiable Intent defining how it is proven. Both were contributed to the FIDO Alliance on 28 April 2026."
+        },
+        {
+            question: "Does Verifiable Intent protect merchants from chargebacks?",
+            answer: "Verifiable Intent gives merchants cryptographic evidence of what the user authorised versus what the agent executed, which can be used in a dispute. It does not decide disputes: the specification lists dispute resolution as out of scope, so liability still follows card network rules and the issuer's decision."
+        },
+        {
+            question: "What is the difference between Immediate and Autonomous mode in Verifiable Intent?",
+            answer: "Immediate mode is a two-layer flow in which the user reviews and confirms the final basket and payment, and the agent only forwards it. Autonomous mode adds a third layer: the user sets constraints such as a budget or merchant list, and the agent chooses the products and signs the final checkout and payment within those limits."
+        },
+        {
+            question: "Does Verifiable Intent only work with Mastercard cards?",
+            answer: "Verifiable Intent is designed to be network and protocol agnostic. Mastercard says it is designed to work across agentic protocols, wallets, platforms and other payment networks, and its developer guide names ACP, UCP and AP2. In practice, Mastercard's own route to card transactions is its Agent Pay programme."
+        },
+        {
+            question: "Is Verifiable Intent live?",
+            answer: "Verifiable Intent is published as an open Draft v0.1 specification with a Python reference implementation, and the FIDO Alliance is developing it further. As of 15 December 2026, the specification files were last changed on 18 April 2026, and no Mastercard announcement of general availability in Agent Pay had been found."
+        }
+    ]
+},
 ];
