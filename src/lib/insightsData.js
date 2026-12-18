@@ -8152,4 +8152,134 @@ The practical reading: Verifiable Intent is the most detailed public answer yet 
         }
     ]
 },
+{
+    id: "73",
+    slug: "gemini-live-duplex-1-voice-shopping-agents",
+    title: "Gemini Live Duplex 1: What Full-Duplex Voice Means for Retail",
+    category: "Agentic Commerce",
+    categoryPage: "/agentic-commerce",
+    relatedSlugs: [
+        "visa-agentic-commerce-benchmark-ai-shopping-agents",
+        "what-are-mcp-apps",
+        "what-is-agentic-search"
+    ],
+    date: "2026-12-18T07:17:00Z",
+    dateModified: "2026-12-18T07:17:00Z",
+    author: "AIV Research Desk",
+    readTime: "7 min read",
+    image: "/images/insights/gemini-live-duplex-1-voice-shopping-agents.webp",
+    imageAlt: "Glowing blue sound-wave light trails curving across a black background",
+    excerpt: "Google's Gemini Live Duplex 1 listens, watches and talks at once. What it and Gemini Live 1 change for retail voice agents, what they cost, and the limits.",
+    content: `**Gemini Live Duplex 1** is Google's first full-duplex voice model: it listens, watches a camera or screen feed and talks at the same time, instead of waiting for the speaker to finish. Google released it to developers on 16 December 2026 alongside **Gemini Live 1**, a multilingual model for production voice agents. For retailers building voice shopping or service agents, the practical news is narrower than the demos suggest: Live 1 carries Google's Stable (GA) label, Duplex 1 is English-first and not meant for always-on use, and with both models the slow part of a conversation is still whatever store system the agent has to call.
+
+## What Did Google Launch on 16 December 2026?
+
+Google announced both models in a [post by Slav Petrov and Tara Sainath of Google DeepMind](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/), describing them as real-time audio and video conversation models. Both can be tried in Google AI Studio and built on through the **Live Interactions API**, over WebRTC or WebSocket. Gemini Live 1 also powers an update to Gemini Live in the Gemini mobile app; Google does not describe Duplex 1 as available in the app.
+
+The two models split the job. Google's [Live Interactions documentation](https://aistudio.google.com/docs/live-api/live-interactions) sets out the differences that matter to anyone deploying them:
+
+| | Gemini Live 1 | Gemini Live Duplex 1 |
+|---|---|---|
+| API name | gemini-live-1 | gemini-live-duplex-1 |
+| Status label in Google's docs | Stable (GA) | Released on v1beta, no GA label |
+| Languages | 70+ languages | Primarily optimised for English |
+| Voices | 2,000+ | 2,000+ |
+| Conversation style | Turn-based, with barge-in | Full-duplex, automatic turn-taking only |
+| Transports | Live Interactions (WebRTC, WebSocket) and BidiGenerateContent | Live Interactions only |
+| Audio | 16 kHz input, 24 kHz output | 16 kHz input, continuous 24 kHz output |
+| Video | 1 frame per second | 1 frame per second, watched while it speaks |
+| Tool calling | Asynchronous, with optional narration during multi-step calls | Asynchronous; keep calls short |
+| Google Search grounding | Supported | Supported |
+| Session limits | Connections drained periodically, up to 60 minutes per stream leg | Idle or detached sessions end after 60 seconds |
+
+Google also lists integrations with Agora, Fishjam, LiveKit, Pipecat, Stream Agents and Vercel for real-time media streaming. One caveat on the status labels: the Live Interactions endpoints themselves sit on Google's v1beta API version for both models, so Live 1's Stable (GA) label applies to the model, not to a v1 endpoint.
+
+## What Is a Full-Duplex Voice Model?
+
+**A full-duplex voice model** is one that processes incoming speech and produces its own speech at the same time, the way a phone call works, rather than taking strict turns like a walkie-talkie. Google says Duplex 1 handles incoming audio, live video and its own speech as one stream. In practice that means a shopper can interrupt mid-sentence without stopping the model, the model can say "mm-hmm" or "right" while the shopper talks, and it can cut in itself to correct a mistake.
+
+Gemini Live 1 is not full-duplex. Google's documentation describes it as turn-based dialogue with barge-in: the user can interrupt, but the model still works in turns. Its gains are elsewhere: higher voice quality held across long conversations, smoother narration while it runs several function calls in a row, and stronger task completion across languages.
+
+For retail, the split maps onto two different jobs. A turn-based agent that completes tasks reliably in dozens of languages suits order tracking, returns and store-hours calls. A full-duplex agent that watches a screen or camera while it talks suits guided help, such as walking a shopper through a size chart they are sharing, or looking at a product they hold up. Duplex 1's documentation limits the second job in two ways: it is optimised for English, and Google says it is not intended for always-on applications.
+
+## Does Full-Duplex Remove the Wait When a Voice Agent Checks Stock?
+
+No. Full-duplex removes the turn-taking pause; it does not make a store's systems answer faster. When a voice agent needs live stock, a delivery cutoff or an order status, it still has to call a tool and wait for the result. Both models handle this asynchronously: the server sends a function call, the client runs it and returns the result while the session continues.
+
+Google's documentation is specific about what happens when that call is slow. It advises keeping client tool calls short, and warns that with Duplex 1, tools that take longer than about 20 seconds to return can cause repeated filler speech or invented results before the real answer arrives. Direct WebSocket clients must also keep streaming silence to the model during pauses and tool calls. The [Duplex 1 model card](https://deepmind.google/models/model-cards/gemini-live-duplex-1/) adds that the model may show general foundation-model limitations "such as hallucinations" and "occasional slowness or timeout issues". It also gives Duplex 1 a context window of up to 64K tokens and a knowledge cutoff of January 2025, so anything a retail voice agent says about current stock, this season's range or today's prices has to come from a tool call or search grounding, not from the model's training.
+
+That shifts where the risk sits. In a turn-based system, a slow inventory lookup shows up as an awkward silence. In a full-duplex system that keeps talking, the same slow lookup can show up as a confident, wrong answer about stock or price. For a merchant, the engineering question behind a voice agent is therefore less about the model and more about the store systems it calls: how fast the stock, pricing and order endpoints respond, and whether the agent is allowed to state a price or availability that did not come back from one of them.
+
+## How Are Voice Shopping Agents Measured?
+
+Google reported different benchmarks for the two models, and the difference is telling.
+
+| Benchmark | What it measures | Reported result (Google, 16 Dec 2026) |
+|---|---|---|
+| Artificial Analysis Speech-to-Speech Index | Reasoning, task completion and human preference | Duplex 1 ranked #1, Live 1 #3 |
+| Full-Duplex-Bench v1.5 | User interruption, listener cues, background speech, side conversations | Duplex 1: 88.4% four-task average |
+| Sierra Tau-Bench 3.0 Voice | Task completion by a voice agent | Live 1: 88.0%, up from 79.2% for the previous model |
+
+**Tau-bench** is Sierra's benchmark for agents that talk to users, call tools and follow policy. Its [published history](https://taubench.com) shows the original June 2024 version used retail and airline domains, a June 2025 version added telecom, and a March 2026 release added banking plus **τ-voice**, a real-time voice variant with full-duplex conversations, interruptions, accents and background noise. Retail is one of its domains, which makes it a relevant public yardstick for a store's customer service agent.
+
+Google also published **LiveAV-Bench**, a new benchmark of its own for real-time audio-visual assistants, covering turn-taking, interruptions, visual questions, screen understanding and visual hallucination. Visual hallucination is the measure closest to a retail risk: an agent misreading a product or label a shopper holds up to the camera.
+
+The Artificial Analysis index blends reasoning, task completion and human preference, and Duplex 1 leads it. But the model-specific results split cleanly: Duplex 1's Full-Duplex-Bench score measures conversational behaviour, while Live 1's Tau-Bench score measures finishing tasks. Only Live 1 has a published task-completion score on a benchmark that includes a retail domain. Both are benchmark scores, not measurements on a live merchant's catalogue or systems.
+
+## What Does Gemini Live Duplex 1 Cost?
+
+Google prices the two models differently. Duplex 1 is billed by session time; Live 1 is billed by tokens, with per-minute equivalents. The figures below are paid-tier prices from Google's [AI Studio pricing page](https://aistudio.google.com/docs/pricing), read on 18 December 2026. Both models are free on the free tier, where Google says data is used to improve its products.
+
+| Item | Gemini Live Duplex 1 | Gemini Live 1 |
+|---|---|---|
+| Audio session | $0.09 per minute, billed per second | Audio input $0.005/min, audio output $0.018/min |
+| Audio plus 1 FPS video | $0.105 per minute in total | Video input about $0.015/min, on top of audio |
+| Standby time | $0.02 per minute (listed as coming soon) | Not listed |
+| Token charges | Thinking input $1.50 per 1M; thinking output, including thoughts and function calls, $7.50 per 1M | Text input $0.75 per 1M; text output, including thinking, $4.50 per 1M |
+| Caching | Implicit only, 95% discount | Implicit only, 95% discount |
+| Google Search grounding | 5,000 free requests a month shared across Gemini 3+, then $14 per 1,000 | Same |
+
+At list prices, a minute of Duplex 1 audio session time ($0.09) costs about four times a minute in which Live 1 both hears and speaks throughout ($0.005 plus $0.018, or $0.023), before token charges on either model. Tool-heavy agents should note that Duplex 1 bills function calls as thinking output.
+
+Duplex 1 sessions on WebRTC carry a 15-second minimum when no conversation takes place. Because Duplex 1 bills connected time, from connection to disconnection, rather than speech, an open session costs money whether or not anyone is talking; Google ends idle or detached sessions after 60 seconds.
+
+## What Should Retailers Watch Next?
+
+Three points remain open. Duplex 1 has no GA label in Google's documentation, and its standby pricing is listed as coming soon. Google describes it as optimised for English, so non-English quality is unproven by Google's own account. And both models' published results are benchmark scores, not results from a live merchant's systems.
+
+Google is also moving shopping into its own agent. On 14 December, [Google introduced a new Gemini agent](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/) that can monitor deals and, in the US, check out with Google Pay, with Universal Commerce Protocol checkout coming to eligible products. Google says the agent confirms purchases with a quick voice or 1-tap approval, but has not said which model handles that voice step. Taken together, the two launches point to the same requirement for merchants: whether the shopper's agent belongs to Google or to the retailer, it will only be as accurate as the stock, price and order data it can fetch in time.`,
+    reverifyTriggers: [
+        "Gemini Live Duplex 1 gets a GA or Stable label in Google's Live Interactions docs",
+        "Duplex 1 standby pricing ($0.02/min, listed as coming soon) goes live or changes",
+        "Google publishes a Tau-Bench voice or other task-completion result for Duplex 1",
+        "Duplex 1 becomes available in the Gemini app or gains official non-English optimisation",
+        "Google confirms which model handles voice approval of purchases in the Gemini agent"
+    ],
+    faqs: [
+        {
+            question: "What is Gemini Live Duplex 1?",
+            answer: "Gemini Live Duplex 1 is Google's first full-duplex voice model, released to developers on 16 December 2026. It listens, watches a 1 frame-per-second camera or screen feed and speaks at the same time, so users can interrupt it without stopping it. It is available through Google AI Studio and the Live Interactions API as gemini-live-duplex-1."
+        },
+        {
+            question: "What is the difference between Gemini Live 1 and Gemini Live Duplex 1?",
+            answer: "Gemini Live 1 is a turn-based model with barge-in that supports 70+ languages and carries a Stable (GA) label in Google's documentation. Gemini Live Duplex 1 is full-duplex, primarily optimised for English, released on v1beta and not intended for always-on applications. Live 1 also powers the updated Gemini Live in the Gemini mobile app."
+        },
+        {
+            question: "How much does Gemini Live Duplex 1 cost?",
+            answer: "Gemini Live Duplex 1 costs $0.09 per minute of audio session time, or $0.105 per minute with 1 FPS video, billed per second on the paid tier, according to Google's AI Studio pricing page. Thinking tokens cost $1.50 per million input and $7.50 per million output, with function calls billed as output, and a $0.02 per minute standby rate is listed as coming soon. Free-tier use costs nothing, but Google's pricing page says free-tier data is used to improve its products."
+        },
+        {
+            question: "Can a full-duplex voice agent check stock or prices without pausing?",
+            answer: "A full-duplex voice agent can keep talking while a stock or price lookup runs, because Gemini Live Duplex 1 calls tools asynchronously. It does not make the lookup faster. Google's documentation warns that tools taking longer than about 20 seconds can cause repeated filler speech or invented results, so store systems need to answer quickly."
+        },
+        {
+            question: "Is Gemini Live Duplex 1 good for retail customer service?",
+            answer: "Gemini Live Duplex 1 suits English-language guided help where the agent watches a screen or camera, but Google has not published a retail task-completion score for it. Gemini Live 1 scored 88.0% task completion on Sierra's Tau-Bench 3.0 Voice, a benchmark that includes a retail domain, and it supports 70+ languages."
+        },
+        {
+            question: "Does the new Gemini agent use Gemini Live Duplex 1 for shopping?",
+            answer: "Google has not said which model handles voice in its new Gemini agent, launched on 14 December 2026. That agent can monitor deals and check out with Google Pay in the US, confirming purchases with a quick voice or 1-tap approval, with Universal Commerce Protocol checkout coming to eligible products. Duplex 1 itself is a developer model in AI Studio and the Live Interactions API."
+        }
+    ]
+},
 ];
