@@ -8282,4 +8282,174 @@ Google is also moving shopping into its own agent. On 14 December, [Google intro
         }
     ]
 },
+{
+    id: "74",
+    slug: "what-is-an-agentic-storefront",
+    title: "What Is an Agentic Storefront? How Selling Inside AI Chats Works",
+    category: "Agentic Commerce",
+    categoryPage: "/agentic-commerce",
+    relatedSlugs: [
+        "what-is-the-chatgpt-product-feed",
+        "shopify-webmcp-checkout-browser-agents",
+        "what-is-share-of-model"
+    ],
+    date: "2026-12-22T07:11:00Z",
+    dateModified: "2026-12-22T07:11:00Z",
+    author: "AIV Research Desk",
+    readTime: "9 min read",
+    image: "/images/insights/what-is-an-agentic-storefront.webp",
+    imageAlt: "Looking up through angular dark blue glass panels to a square opening of clear sky",
+    excerpt: "An agentic storefront lets AI assistants show and sell a merchant's products. How it works, what Shopify turns on by default, and what in-chat checkout drops.",
+    reverifyTriggers: [
+        "Shopify adds or removes a named agentic storefront channel (ChatGPT, Google AI Mode and Gemini, Microsoft Copilot, Meta on 22 December 2026)",
+        "Shopify changes the default for agentic checkout, or adds a channel fee",
+        "Google's agentic checkout finishes its gradual rollout in the US, Canada and Australia",
+        "Shopify adds client-side pixel, bundle or subscription support to in-chat checkout",
+        "BigCommerce's Google UCP checkout leaves early access"
+    ],
+    content: `**An agentic storefront** is a merchant's sales presence for AI agents: product data, store facts and checkout tools supplied in a form that assistants such as ChatGPT, Gemini and Microsoft Copilot can use to show and sell products. Shopify uses the term as the name of a feature that lists merchants' products in AI chats, and it is switched on by default for eligible stores. The merchant remains the seller, but when the sale completes inside the chat, some products, delivery options and analytics tags that work on the merchant's own checkout do not.
+
+## What Is an Agentic Storefront?
+
+An agentic storefront is a store presented to software instead of to a browser. A shopper asks an assistant for navy running shorts; the assistant searches product data it has been given, shows a few matches, and either completes the order or sends the shopper to the merchant's site to pay.
+
+The phrase is used in two ways, and mixing them up leads to the wrong project:
+
+| Meaning | Where the agent meets the store | Example | What the merchant works on |
+|---|---|---|---|
+| **Off-site: a channel** | Inside a third-party AI assistant | Shopify Agentic Storefronts | Catalog data, policies, channel settings |
+| **On-site: an operable store** | At the merchant's own store | BigCommerce Storefront MCP | Tools an agent can call to search, build a cart and reach checkout |
+
+The first meaning is a product name. Shopify's [Help Center](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts) says agentic storefronts let "customers discover and purchase your products in AI channels, such as ChatGPT, Google AI Mode and Gemini, Microsoft Copilot, and Meta." The second is a broader description. Eldor, a vendor that sells one, [defines it](https://eldor.ai/blogs/what-is-an-agentic-storefront) as "a version of a store that AI shopping agents can read and act on, not just a page they skim."
+
+Both can be true of the same business. A merchant can be listed inside ChatGPT and also run a store that a visiting agent can operate. They are separate pieces of work with separate settings.
+
+## How Does an Agentic Storefront Work?
+
+An agentic storefront has four parts, whichever platform supplies it:
+
+* **Product data.** Titles, descriptions, options, images, prices, shipping prices and availability, structured for a machine. On Shopify this comes mainly from **Shopify Catalog**.
+* **Store facts.** Return process, shipping timelines and brand values. Shopify keeps these in a [knowledge base](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/knowledge-base) of up to 1,000 facts, which it calls "the source of truth for AI agents for all non-product information about your store."
+* **Checkout tools.** A way for the agent to complete the order, or a link that hands the shopper back to the store. Shopify names the Universal Commerce Protocol (UCP) and WebMCP as the tools agents use.
+* **Order attribution.** A record of which AI channel sent the sale. On Shopify, orders appear in the admin with channel or referrer attribution.
+
+The catalog matters most, because it decides whether a product can be shown at all. Shopify's [product discovery page](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/products) also warns that "Eligibility, inclusion in Shopify Catalog, and display in an AI channel are separate." A product count in the admin does not confirm that any assistant is showing those products.
+
+## Which AI Channels Do Shopify Agentic Storefronts Cover?
+
+Shopify's documentation lists four named channels as of 22 December 2026. Where the shopper can buy, and how, differs by channel:
+
+| Channel | Market requirement | How the purchase completes |
+|---|---|---|
+| [ChatGPT](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/chatgpt) | Store must sell to US customers; it can be based elsewhere | Some purchases in the chat; the rest on the merchant's online store checkout |
+| [Google AI Mode and Gemini](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/google) | Must sell to customers in the US, Canada or Australia | In-chat checkout, rolling out gradually; other shoppers are redirected to the store |
+| [Microsoft Copilot](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/microsoft) | Must sell to US customers | In-chat checkout, shown only to customers based in the US |
+| [Meta, including Muse](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/meta) | Must sell in a country where Muse is available | In-chat checkout, shown only in those countries |
+
+The list has moved since launch. Shopify's [announcement on 10 December 2025](https://www.shopify.com/news/winter-26-edition-agentic-storefronts) named ChatGPT, Perplexity and Microsoft Copilot. Its [March 2026 update](https://www.shopify.com/news/agentic-commerce-momentum) said "millions of merchants can sell to ChatGPT users" from that week, and listed Google's AI Mode and the Gemini app. Perplexity is not among the channels in the current Help Center list, and Shopify's channel pages do not say why.
+
+### How much does an agentic storefront cost?
+
+Selling through these four channels carries no added fee, according to Shopify: each channel page says there are "no fees associated with selling" there and that merchants pay only their standard payment processing fees. Brands that do not run their store on Shopify can use the [Agentic plan](https://help.shopify.com/en/manual/intro-to-shopify/pricing-plans/plans-features/shopify-agentic-plan), which has "no monthly subscription fee", though payment fees apply when a customer completes a purchase in a Shopify-powered agentic checkout.
+
+## What Is Switched On by Default?
+
+Shopify's default is on, and that is the setting most worth checking. For eligible stores, agentic storefronts start in a mode called [Manage for me](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/agentic-home), which does three things:
+
+* gives AI channels access to the store's products through Shopify Catalog;
+* turns on checkout inside AI channels wherever it is supported;
+* enrols the store in new channels and features as they arrive.
+
+Switching to **Manual** gives control channel by channel. The Agentic plan reverses the default: checkout inside AI channels is off until the merchant opts in.
+
+Turning a channel off is less final than it sounds. For ChatGPT and Copilot, removing catalog access also turns off agentic checkout; for Meta and Google, agentic checkout has to be turned off separately. Shopify says it can take up to 7 days before product data stops being shared through Shopify Catalog, and that products can still be found through web crawling and indexing. The setting controls a data feed, not whether an assistant can mention the brand.
+
+## What Changes When the Sale Happens Inside the Chat?
+
+In-chat checkout looks like a shorter route to the same sale. Shopify's own documentation shows it is a different checkout with a different feature set. On Google, Microsoft Copilot and Meta, the documented differences are consistent:
+
+| Area | In-chat checkout on Google, Copilot and Meta |
+|---|---|
+| **Analytics** | Google Analytics and custom pixels do not fire; only server-to-server started and completed events do |
+| **Products** | Bundles, customisable products, subscription-only products and B2B-only products are not supported |
+| **Delivery** | Local delivery, in-store pickup and pickup points are not supported |
+| **Customer sign-in** | Merchants cannot require customers to sign in before checkout |
+| **Customer data** | The channel has access to the customer's name, email address, phone number and physical address for that order |
+
+The last row comes from Shopify's [data sharing page](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/data-privacy), which also says channels do not get the merchant's full order history or general customer database through catalog discovery.
+
+ChatGPT is documented differently. Shopify's ChatGPT page has no equivalent list of unsupported features, so merchants should not assume in-chat ChatGPT orders behave either way without testing. When a ChatGPT shopper finishes on the merchant's online store checkout, Shopify says "all your customizations, branding, selling strategies, and payment methods are supported."
+
+**The analytics gap creates a specific reporting trap.** An order placed in the chat on Google, Copilot or Meta appears in the Shopify admin with attribution, but does not trigger the browser tags that feed the merchant's web analytics. A team that judges AI channels from Google Analytics alone will see fewer sales than actually happened, and could switch off a channel that works. Count these orders in the store admin first. Stores on the Agentic plan have one exception to plan for: they [cannot review ChatGPT order history in Shopify](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/agentic-plan-setup) and need their existing store's analytics for that.
+
+## Should Merchants Leave In-Chat Checkout On?
+
+The answer depends on what the store sells, so discovery and checkout are best treated as two decisions. Shopify allows that on all four channels: a merchant can turn off agentic checkout and customers can still find the products. On ChatGPT, that switch does not affect purchases made through Shopify's Shop skill. Product discovery shares titles, prices and images that are already public on most consumer stores. In-chat checkout deserves a closer look, and these are the questions to settle first:
+
+* **Does the average order depend on bundles, subscriptions or personalisation?** If so, the in-chat version of the store is a reduced one. Where a product offers both a subscription and a one-time purchase, shoppers in these chats can only choose the one-time purchase.
+* **Is store pickup or local delivery a reason people buy?** Neither is available in the chat on those three channels.
+* **Does marketing measurement rely on browser pixels?** Agree a different source for AI channel orders before comparing results.
+* **Are the store's shipping rates ones Shopify can share?** Shopify shares flat, price-based and weight-based rates, but not carrier-calculated rates or those from third-party shipping apps, which are calculated only at checkout.
+* **Is required legal wording near the top?** Shopify advises placing relevant legal disclosures within the first 6,000 characters of a product description.
+
+A store that sells simple, single items with flat shipping loses little by leaving checkout on. A store built on subscriptions or made-to-order products may be better served by discovery in the chat and checkout on its own site.
+
+## Is an Agentic Storefront Only a Shopify Feature?
+
+No. Shopify uses the phrase as a product name, but other platforms cover similar ground under different labels:
+
+| Provider | What it offers | Status in its own material |
+|---|---|---|
+| **Salesforce** | [Agentic Commerce Channels](https://www.salesforce.com/news/stories/agentforce-commerce-announcement/): syncs a product catalog to ChatGPT; a Google integration covers discovery and purchase | Announced 24 June 2026; ChatGPT dated July 2026, Google summer 2026 |
+| **Stripe** | [Catalog feed plus Stripe-managed checkout](https://docs.stripe.com/agentic-commerce/for-sellers) for agent purchases, without replacing the existing commerce system | Available in the US, Canada and select European countries |
+| **BigCommerce** | [Storefront MCP](https://docs.bigcommerce.com/developer/api-reference/mcp/overview): an agent can search, compare, build a cart and "hand the shopper a checkout link" | Generally available; the store owner turns it on |
+| **BigCommerce with Google** | [UCP checkout in AI Mode and Gemini](https://www.bigcommerce.com/articles/ecommerce/google-agentic-checkout/) | Early access for select merchants, per its article dated 2 October 2026 |
+
+Salesforce's dates are the ones in its June announcement; this article does not treat them as confirmation that each integration shipped on schedule.
+
+Merchants can also supply an assistant directly. OpenAI's own route is covered in the explainer on [the ChatGPT product feed](/news-insights/what-is-the-chatgpt-product-feed), and agents that work inside the shopper's browser are covered in the analysis of [Shopify's WebMCP checkout tools](/news-insights/shopify-webmcp-checkout-browser-agents).
+
+## How to Check a Shopify Agentic Storefront
+
+For a Shopify store, a first check needs no developer. Work in this order, because each step depends on the one before it:
+
+* **Eligibility.** Open Sales channels, then Agentic, and look for an Ineligible warning beside Shopify Catalog. Every channel requires products to be eligible for Shopify Catalog.
+* **Policies.** Complete the terms of service, privacy policy, and return and refund policy. Every channel requires all three.
+* **Mode.** See whether the store is on Manage for me or Manual, and decide on purpose.
+* **Product data.** Check titles, descriptions and options. Stores that keep this information in custom fields should review the channel mapping page.
+* **Store facts.** Read what the knowledge base says about returns and shipping, and correct it.
+* **The answer itself.** Ask each assistant the question a customer would ask, and see whether the product appears with the right price. Repeat it, since AI answers vary from run to run; the guide to [share of model](/news-insights/what-is-share-of-model) explains how to measure that properly.
+
+An agentic storefront makes products available to an assistant. It does not make the assistant recommend them. The listing is the entry requirement; being chosen still depends on whether the product data answers what the shopper asked.`,
+    faqs: [
+        {
+            question: "What is an agentic storefront?",
+            answer: "An agentic storefront is a merchant's sales presence for AI agents, made of product data, store facts and checkout tools that assistants such as ChatGPT, Gemini and Copilot can use. Shopify uses the term as a product name, and it also describes any online store that an AI agent can read and act on."
+        },
+        {
+            question: "Are Shopify agentic storefronts on by default?",
+            answer: "Yes, Shopify agentic storefronts are active by default for eligible stores, including checkout inside AI channels where it is supported. Stores on the Agentic plan are the exception: checkout inside AI channels stays off until the merchant opts in."
+        },
+        {
+            question: "Which AI assistants work with Shopify agentic storefronts?",
+            answer: "Shopify's Help Center lists ChatGPT, Google AI Mode and Gemini, Microsoft Copilot, and Meta surfaces such as Muse as of 22 December 2026. Each channel has its own country requirements; ChatGPT and Copilot require a store that sells to US customers."
+        },
+        {
+            question: "How much do Shopify agentic storefronts cost?",
+            answer: "Shopify charges no additional fee for selling through its named AI channels; merchants pay their standard payment processing fees. Brands that do not use Shopify for their store can join through the Agentic plan, which has no monthly subscription fee."
+        },
+        {
+            question: "Can I sell in ChatGPT without a Shopify store?",
+            answer: "Yes. Shopify's Agentic plan lets brands on other platforms add products to Shopify Catalog and sell through agentic storefronts without a Shopify online store. Other routes include OpenAI's own product feed and, for Salesforce merchants, a catalog connection to ChatGPT announced in June 2026."
+        },
+        {
+            question: "How do I turn off Shopify agentic storefronts?",
+            answer: "In the Shopify admin, go to Sales channels, then Agentic, switch from Manage for me to Manual, then turn off the settings for each channel. On Meta and Google, agentic checkout is a separate setting that stays on until it is turned off. Shopify says catalog data can take up to 7 days to stop being shared, and products can still be found through web crawling."
+        },
+        {
+            question: "Does Google Analytics track agentic storefront sales?",
+            answer: "Google Analytics does not fire in Shopify's in-chat checkout on Google AI Mode and Gemini, Microsoft Copilot or Meta. Those orders appear in the Shopify admin with channel or referrer attribution, so the admin is the more reliable place to count agentic storefront sales."
+        }
+    ]
+},
 ];
