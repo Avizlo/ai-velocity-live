@@ -8452,4 +8452,148 @@ An agentic storefront makes products available to an assistant. It does not make
         }
     ]
 },
+{
+    id: "75",
+    slug: "amazon-instinct-ai-agent-alexa-for-shopping",
+    title: "Amazon Opens to Instinct's AI Agent but Keeps the Checkout",
+    category: "Agentic Commerce",
+    categoryPage: "/agentic-commerce",
+    relatedSlugs: [
+        "walmart-agent-gateway-meta-muse-ai-shopping-agents",
+        "what-are-ai-shopping-agents",
+        "what-is-share-of-model"
+    ],
+    date: "2026-12-25T10:33:00Z",
+    dateModified: "2026-12-25T10:33:00Z",
+    author: "AIV Research Desk",
+    readTime: "7 min read",
+    image: "/images/insights/amazon-instinct-ai-agent-alexa-for-shopping.webp",
+    imageAlt: "A motion sensor with a small red light mounted above glass sliding doors in a dark building at night",
+    excerpt: "Amazon now lets the Instinct AI agent show its products to US users, but Alexa for Shopping makes the picks and Amazon keeps the sale. What sellers should know.",
+    reverifyTriggers: [
+        "Amazon gives a second outside agent, such as Meta's Muse, access through its Shopping MCP",
+        "Amazon publishes developer documentation or access terms for the Shopping MCP",
+        "Instinct users become able to complete an Amazon purchase inside the conversation",
+        "Amazon allows sponsored listings inside Instinct, or reports agent referrals to sellers",
+        "The integration launches outside the US"
+    ],
+    content: `**Amazon** opened its store to an outside AI assistant on 21 December 2026. US users of **Instinct** can now ask for Amazon products inside a text conversation, but Amazon's own assistant, **Alexa for Shopping**, supplies the recommendations, and the shopper has to go to Amazon's app or website to buy. For sellers and rival retailers, it is best read as a referral channel on Amazon's terms, not as Amazon opening up to AI agents in general.
+
+## What Did Amazon and Instinct Announce?
+
+Amazon's [announcement](https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping) says Instinct, a personal AI assistant, now shows shopping recommendations from Amazon's store when users ask for shopping help. It is open to all US Instinct users, and the channels Amazon names are iMessage and RCS. "There is no setup required for this experience," Amazon says, and users do not need to log in or link an Amazon account to see products.
+
+Instinct founder Noah Shinn [described it on X](https://x.com/noahrshinn/status/2134997324795658280) as the "first third-party personal assistant with an official Amazon shopping integration." He also said roughly 20% of Instinct's active users already turn to it for help with shopping. That is the company's own figure, and it covers shopping in general, not Amazon purchases.
+
+The financial terms are not public. Amazon [declined to disclose them](https://www.readtheaisle.com/p/amazon-instinct-agentic-ai-shopping-commerce-deal-sponsored-product-ads) to The Aisle, a retail newsletter, so it is not known whether Instinct earns anything when a referred shopper buys.
+
+## How Does the Amazon and Instinct Integration Work?
+
+The integration connects two assistants. In Amazon's words, it "works through agent-to-agent conversation and is enabled by Amazon's Shopping Model Context Protocol (MCP)." **MCP** is an [open-source standard](https://modelcontextprotocol.io/docs/getting-started/intro) for connecting AI applications to external systems. Here it means Instinct puts a request to Amazon's assistant and does not have to read Amazon's web pages.
+
+A purchase runs in four steps:
+
+* **Request.** The user asks Instinct for something. Amazon's example is a marathon runner who needs shoes, where Instinct can take into account "their training schedule, budget, previous purchases" and preferences.
+* **Retailer choice.** Users can tell Instinct where they prefer to shop, and it remembers the answer for later conversations.
+* **Recommendation.** Alexa for Shopping supplies products from Amazon's store, and Instinct shows them in the chat.
+* **Handover.** A link takes the user to Alexa for Shopping in Amazon's app or website to research further or pay.
+
+The contrast with Amazon's own assistant is sharp. Alexa for Shopping can now [complete a purchase over text message](https://www.aboutamazon.com/news/retail/alexa-for-shopping-text-to-shop) for its own customers. The same shopper, texting Instinct, gets a link.
+
+## Who Controls What in the Conversation?
+
+Instinct controls the start of the conversation, including which retailer the request goes to. From product choice onwards, Amazon controls the sale.
+
+| Step | Who controls it | What is known |
+|---|---|---|
+| Knowing the user's needs | Instinct | Uses the preferences it has learned |
+| Choosing the retailer | The user, through Instinct | Preference is remembered |
+| Choosing the products | Amazon | Recommendations come through Alexa for Shopping |
+| Showing rival products beside Amazon's | Not offered | Amazon items [do not appear alongside other retailers' products](https://www.readtheaisle.com/p/amazon-instinct-agentic-ai-shopping-commerce-deal-sponsored-product-ads) |
+| Sponsored listings | Amazon | Only after the user clicks through to Amazon |
+| Checkout, payment and account | Amazon | Completed on Amazon's app or website |
+
+The advertising row was misreported at first. The Aisle initially wrote that sponsored listings could appear within Instinct, then corrected its story after Amazon spokesperson Lara Hendrickson clarified that they appear only after users click through.
+
+## Has Amazon Stopped Blocking AI Agents?
+
+No. The Instinct deal is one approved route, and the general restrictions were still in place four days later.
+
+An AIV Research Desk check of [Amazon's robots.txt file](https://www.amazon.com/robots.txt) on 25 December 2026 found that it names **99 user agents** and tells each of them to stay off the entire site. The list includes OpenAI's GPTBot, OAI-SearchBot and ChatGPT-User, Anthropic's ClaudeBot and Claude-User, Perplexity-User, GoogleAgent-Shopping, and Meta's meta-externalagent. It has no entry naming Instinct or Muse.
+
+Two cautions apply to that count. Not every name on the list is a shopping agent; some are ordinary scrapers. And a robots.txt file states a site's wishes, so it does not show what Amazon blocks by technical means.
+
+Meta's **Muse** shows the stricter side. In September, Muse users who tried to buy on Amazon [received an error](https://techcrunch.com/2026/09/21/metas-ai-agent-has-been-blocked-from-using-amazon-com/) saying that "continued access by an unauthorized AI agent violates Amazon's Conditions of Use." [Fortune](https://fortune.com/2026/12/21/amazon-allows-personal-ai-agent-instinct-to-tap-its-online-store-for-shopping-recommendations/) reported in November that the two companies were in talks, with search results and advertising the main sticking points.
+
+The courts have also limited one way of keeping agents out. On 4 August 2026 the Ninth Circuit [vacated a preliminary injunction](https://www.pearlcohen.com/ninth-circuit-vacates-injunction-against-perplexitys-ai-shopping-agent/) Amazon had won against Perplexity's Comet assistant, finding Amazon unlikely to succeed under federal and California computer access laws. The ruling did not limit Amazon's ability to regulate access through its terms of service. An approved connection, with conditions agreed in advance, gives Amazon control without relying on those laws.
+
+## Why Does Amazon Keep the Checkout?
+
+Amazon's chief executive had already described the plan. On the [third-quarter earnings call](https://www.fool.com/earnings/call-transcripts/2026/10/30/amazon-amzn-q3-2026-earnings-call-transcript/) on 29 October, Andy Jassy said Amazon does "anticipate working with horizontal agents," meaning general assistants that shop across many stores. He added that "we believe Alexa for Shopping is going to be the primary shopping agent customers use to shop Amazon." He then raised the question of whether outside agents were meaningfully affecting Amazon's advertising and said "the answer is no," because few customers shop that way yet.
+
+The Instinct design fits both statements. The outside agent brings the shopper, and the shopper finishes in front of Amazon's assistant, search results and ads. Amazon also gets to learn how much demand arrives this way before it gives up any part of the sale. That last point is an inference; Amazon has not explained its reasons.
+
+## How Does This Compare With Walmart and Muse?
+
+**Walmart** made a different trade a month earlier. Through the [Walmart Agent Gateway](https://corporate.walmart.com/news/2026/11/black-friday-deals-with-meta-muse), Muse users can complete a purchase in the conversation, although Walmart still picks the products.
+
+| | Amazon with Instinct | Walmart with Muse |
+|---|---|---|
+| Launch date | 21 December 2026 | 24 November 2026 |
+| Connection | Amazon Shopping MCP | Walmart Agent Gateway, [built on MCP](https://corporate.walmart.com/news/2026/10/Making-It-Possible-for-Agents-to-Shop-on-Behalf-of-Customers) |
+| Who picks products | Alexa for Shopping | Walmart |
+| Account needed | None to browse; an Amazon account to buy | Walmart sign-in |
+| Where payment happens | Amazon's app or website | In the Muse conversation, with a card saved at Walmart |
+| Access for other developers | No public programme in the announcement | Beta for companies and developers |
+
+The shared feature matters more than the difference. Both retailers keep product selection on their own side of the connection. An outside agent can describe the shopper's need in detail, but it does not search the catalogue freely and rank the results itself. The analysis of the [Walmart Agent Gateway](/news-insights/walmart-agent-gateway-meta-muse-ai-shopping-agents) covers its spending limits and agent rules.
+
+## What Should Amazon Sellers Do Now?
+
+Sellers have nothing to switch on. The announcement contains no seller enrolment step, and the products come through Alexa for Shopping. Three points are still worth acting on:
+
+* **Treat the Instinct conversation as unpaid space.** [Amazon Ads says](https://advertising.amazon.com/library/news/agentic-shopping-advertising) existing sponsored ads campaigns are automatically eligible to appear in Alexa for Shopping. Under the Instinct arrangement, those ads can reach the shopper only after the click, so ad budget does not buy a place in the chat itself.
+* **Describe what the product does and who it suits.** At Amazon's Accelerate event, its AI shopping lead Natalie Zmuda said the shift to conversational shopping [favours sellers who clearly explain their product](https://sellingpartners.aboutamazon.com/accelerate-2026-recap) over those who try to game search terms. A request built from a training schedule and a budget needs product facts to match against.
+* **Hold off on sales forecasts.** Amazon has not said how recommendations sent to Instinct are ranked, or whether sellers will see those visits as a separate source in their reports.
+
+A first check costs nothing. Sellers can ask Alexa for Shopping the questions a customer would ask, then note which products appear and what the assistant gets wrong about their own. Answers vary, so repeat the questions; the guide to [share of model](/news-insights/what-is-share-of-model) explains how to turn that into a measurement.
+
+## What Does It Mean for Retailers Outside Amazon?
+
+The remembered preference is the detail to watch. Amazon items appear when a user asks for Amazon or has shown a preference for it, and they are not mixed with other retailers' products. Amazon's post says Instinct remembers where a user prefers to shop. If a shopper has named Amazon for running shoes, a later request could go straight to Amazon and never become an open comparison. How often that happens is not known.
+
+That moves part of the competition earlier, to the moment a shopper names a store. Retailers with their own app, loyalty scheme or strong direct demand have a reason to be named. Those that rely on being found in a side-by-side list have less to work with inside this kind of integration. The overview of [AI shopping agents](/news-insights/what-are-ai-shopping-agents) covers how other assistants find and compare products.
+
+Several things remain open: the commercial terms, what customer information passes between the two assistants, whether other developers can apply to use the Shopping MCP, and when it might reach other countries. Until Amazon answers those, this is one approved partner in one country, with the sale still completed at Amazon.`,
+    faqs: [
+        {
+            question: "Can Instinct buy products on Amazon for you?",
+            answer: "No. Instinct can show Amazon recommendations in the conversation, but the purchase is completed on Amazon's app or website through a link. Shoppers need an Amazon account to buy, although not to see the recommendations."
+        },
+        {
+            question: "What is Instinct AI?",
+            answer: "Instinct is a personal AI assistant that people use mainly by text message, founded by Noah Shinn. Since 21 December 2026 it can show US users product recommendations from Amazon, supplied through Amazon's own assistant, Alexa for Shopping."
+        },
+        {
+            question: "Does Amazon allow AI shopping agents?",
+            answer: "Amazon allows approved integrations, and Instinct is the first outside personal assistant to have one, according to its founder. Other agents remain restricted: Amazon's robots.txt file told 99 named user agents to stay off the site when checked on 25 December 2026, and Meta's Muse was blocked from buying in September."
+        },
+        {
+            question: "What is the Amazon Shopping MCP?",
+            answer: "The Amazon Shopping MCP is the connection that lets an outside assistant talk to Alexa for Shopping, using the Model Context Protocol. Amazon named it in the Instinct announcement but did not include developer documentation or say how other companies can get access."
+        },
+        {
+            question: "Are there ads in Instinct's Amazon recommendations?",
+            answer: "No, according to Amazon. A spokesperson told The Aisle that sponsored listings appear only after users click through to Amazon's app or website, which corrected earlier reports that they could appear within Instinct."
+        },
+        {
+            question: "How do Amazon sellers get recommended in Instinct?",
+            answer: "Sellers do not apply or pay for placement in Instinct; the recommendations come through Alexa for Shopping. Amazon has not published how those picks are ranked, but its AI shopping lead has said conversational shopping favours sellers who clearly explain what their product does."
+        },
+        {
+            question: "Is the Amazon and Instinct integration available outside the US?",
+            answer: "No. Amazon's announcement limits the integration to US users of Instinct on iMessage and RCS. It gives no date for other countries."
+        }
+    ]
+},
 ];
