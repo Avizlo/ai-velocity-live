@@ -8596,4 +8596,153 @@ Several things remain open: the commercial terms, what customer information pass
         }
     ]
 },
+{
+    id: "76",
+    slug: "abb-mastercard-agent-pay-bank-owned-shopping-agent",
+    title: "ABB Puts a Bank-Owned Shopping Agent on Mastercard Agent Pay",
+    category: "Agentic Payments",
+    categoryPage: "/agentic-payments",
+    relatedSlugs: [
+        "what-is-mastercard-verifiable-intent",
+        "lithic-strata-visa-intelligent-commerce-agent-payments",
+        "what-are-ai-shopping-agents"
+    ],
+    date: "2027-01-01T08:04:00Z",
+    dateModified: "2027-01-01T08:04:00Z",
+    author: "AIV Research Desk",
+    readTime: "7 min read",
+    image: "/images/insights/abb-mastercard-agent-pay-bank-owned-shopping-agent.webp",
+    imageAlt: "Baku skyline at blue dusk, with the curved Flame Towers and the TV tower reflected on the wet waterfront promenade",
+    excerpt: "ABB in Azerbaijan says it runs the first live AI shopping agent owned by a card issuer on Mastercard Agent Pay. How it works, and what it leaves unanswered.",
+    reverifyTriggers: [
+        "ABB adds a second retailer to the AI-nur and AI-khan shopping service",
+        "ABB or Mastercard publishes usage, order or dispute figures for the service",
+        "ABB publishes terms covering liability, returns or spending limits for agent purchases",
+        "Another card issuer launches its own shopping agent on Mastercard Agent Pay or Visa Intelligent Commerce",
+        "Mastercard publishes agent-specific dispute rules"
+    ],
+    content: `**ABB**, a bank based in Baku, Azerbaijan, announced on 29 December 2026 that customers can search for products, compare offers and pay inside its mobile app through its own AI assistants, using **Mastercard Agent Pay**. ABB calls it the world's first live deployment of an AI agent owned by a card issuer on Agent Pay. At launch it covers one retailer, and the customer still picks the product, so the news is who owns the agent rather than how much the agent does alone.
+
+## What Did ABB and Mastercard Launch?
+
+ABB's two assistants, **AI-nur** and **AI-khan**, can now take a shopping request. According to [ABB's announcement](https://abb-bank.az/en/xeberler/abb-ve-mastercard-regionda-ilk-agent-esasli-alis-veris-ve-odenis-xidmetini-teqdim-edir), customers give a brief description of what they want, see the retailer's matching offers side by side, choose one and pay. The bank says that "Once payment is completed in the app, the order is officially placed."
+
+Three other names sit behind the service. Payment uses cards saved through **Masterpass**, which ABB says enables Agent Pay. The shopping layer is supported by the **Thyris Agentic Commerce Platform**; Thyris.AI said in September 2026 that it had joined the first [Agentic Commerce and Services cohort](http://thyris.ai/blog/thyris.AI-joins-mastercard-start-paths-first-agentic-commerce-and-services-cohort/) of Mastercard's Start Path startup program. The products come from **Irshad**, an ABB retail partner and the only retailer covered at launch.
+
+| Step | Who acts | What happens |
+|---|---|---|
+| 1 | Customer | Describes the product to AI-nur or AI-khan in the ABB mobile app |
+| 2 | ABB's assistant | Shows the retailer's matching offers side by side |
+| 3 | Customer | Chooses an offer |
+| 4 | Customer and Agent Pay | Payment is completed in the app with a card saved via Masterpass |
+| 5 | ABB's service | The order is placed once payment is complete |
+
+## Is It Really the World's First Bank-Owned Shopping Agent?
+
+The claim is narrower than it sounds. ABB's wording is "the world's first live deployment of an issuer-owned AI agent enabled by Mastercard Agent Pay." That is three conditions at once: live, owned by the issuing bank, and on Mastercard's program. It does not say that no bank had run an agent payment before, and it says nothing about agents on other card networks.
+
+At least one large bank had already tested Agent Pay. Santander and Mastercard announced what they called [Europe's first live end-to-end payment executed by an AI agent](https://newsroom.mastercard.com/news/europe/en/newsroom/press-releases/en/2026/santander-and-mastercard-complete-europe-s-first-live-end-to-end-payment-executed-by-an-ai-agent/) on 2 March 2026. That ran on Santander's live payments infrastructure, but in a controlled environment, and the release says it "does not constitute a commercial rollout at this stage."
+
+| | Santander, March 2026 | ABB, December 2026 |
+|---|---|---|
+| Status | Pilot in a controlled environment | Service announced for customers in the bank's app |
+| Agent | The release does not say who owns it | ABB's own AI-nur and AI-khan |
+| Partner named | PayOS, for orchestration | Thyris, for the commerce platform |
+| Retailer named | None | Irshad |
+| "First" claimed | Europe's first live end-to-end agent payment | World's first live issuer-owned agent on Agent Pay |
+
+We found no independent confirmation of ABB's claim, so it should be read as the bank's own statement.
+
+## Why Does It Matter That the Bank Owns the Agent?
+
+**An issuer-owned agent** is an AI agent run by the bank that issued the card, rather than by an outside AI platform. The distinction matters because of a visibility problem. When an outside agent pays, the issuer has to work out from the transaction that software was involved.
+
+Mastercard's own material shows how much effort goes into closing that gap. Its [developer guide for merchants](https://developer.mastercard.com/merchant-cloud/documentation/tutorials-and-guides/agentic-commerce-guide/22/) says that "Card issuers cannot identify the transaction as agentic without an Agentic Token", and warns of a higher risk of declined transactions, fraud flags and dispute complications when that identification is missing. In [September 2026](https://www.mastercard.com/us/en/news-and-trends/press/2026/september/new-trust-and-intelligence-services.html) Mastercard added a probability score, rolling out for testing in the US, that estimates whether a transaction was started by an AI agent.
+
+A bank that runs the agent should start from a better position. It has already signed the customer in, it issued the card, and the request was made in its own app. That is our reading of the design, not a result ABB has published. The bank has released no figures on approvals, fraud or disputes for the new service.
+
+The trade-off is reach. At launch, ABB's agent covers the products of one connected retailer.
+
+## How Does Agent Pay Record What the Customer Approved?
+
+ABB's announcement names three controls in Agent Pay, and a fourth tool for the issuer.
+
+* **Tokenization** replaces the card number with a payment credential. When Mastercard launched [Agent Pay in April 2025](https://www.mastercard.com/global/en/news-and-trends/press/2025/april/mastercard-unveils-agent-pay-pioneering-agentic-payments-technology-to-power-commerce-in-the-age-of-ai.html), it introduced Agentic Tokens, built on the same tokenization used for mobile contactless payments.
+* **Payment Passkeys** add biometric authentication.
+* **Verifiable Intent** links the cardholder's identity, their instructions and the resulting transaction in one tamper-resistant record. Mastercard [introduced it with Google in March 2026](https://www.mastercard.com/global/en/news-and-trends/stories/2026/verifiable-intent.html).
+* **The Clarity API** gives card issuers order details "beyond a bare order ID", so the bank can check an agent's checkout against what the cardholder approved.
+
+The last item is the least discussed and arguably the most useful. On our reading of ABB's wording, the intent record shows what the customer asked for and approved, while the Clarity API adds detail on what was ordered. ABB says the Clarity API lets issuers reconcile agent-made checkouts with what the cardholder approved, "rather than relying on merchant- or agent-side checks alone."
+
+Mastercard's developer site documents a product called [Consumer Clarity](https://developer.mastercard.com/consumer-clarity/documentation/), which gives card issuers merchant details and digital receipts for their apps, and order and refund details for their call centers. ABB's announcement does not say whether this is the same API. For a fuller account of the intent record, see our explainer on [Mastercard Verifiable Intent](/news-insights/what-is-mastercard-verifiable-intent).
+
+## What Can the ABB Agent Not Do Yet?
+
+It is tempting to read this as a bank sending a robot to shop the whole market. The announcement describes something more modest.
+
+**It compares offers, but from one retailer.** The bank says the assistant presents "the retailer's matching offers side by side", and only Irshad is covered at launch. That is closer to a guided product search than to a price comparison across shops. ABB says it plans to add retailers over time and gives no names or dates.
+
+**The customer stays in the loop.** The announcement has the customer choosing the offer and completing the payment. It does not describe the agent buying unattended, within a budget or on a schedule. Mastercard's Verifiable Intent article separates "agent-assisted, human-in-the-loop purchases" from "more autonomous scenarios", and the ABB flow as described fits the first group.
+
+Neither point makes the launch trivial. A single retailer and a human approval keep the first version simple to check, which is a sensible way to start with real customers and real money.
+
+## How Did ABB's Assistants Get Here?
+
+AI-nur and AI-khan were banking assistants before they were shopping assistants. The order in which features arrived is useful for any bank weighing a similar step.
+
+| Date | What changed | Reported use |
+|---|---|---|
+| [20 April 2026](https://1news.az/en/news/20260420144007357-AI-assistants-of-ABB-Bank-AI-nur-and-AI-khan-reach-1-million-interactions-with-clients-3-new-features-added) | Voice mobile top-ups, card transfers and answers on monthly income and spending | More than 1 million interactions, about 150,000 clients |
+| [6 July 2026](https://abb-bank.az/en/xeberler/abb-den-suni-intellekt-esasli-ferdi-maliyye-meneceri) | Personal Financial Manager: spending analysis, period comparisons and subscription management | More than 4 million interactions |
+| 29 December 2026 | Product search, comparison and checkout through Agent Pay | None published for shopping |
+
+Interactions are not purchases, and the July total is the bank's own count. The feature list does show that the assistants were already moving money on instruction, through transfers and top-ups, before ABB let them handle a retail order.
+
+## What Should Banks and Retailers Take From This?
+
+**For card issuers**, the question is whether to approve other companies' agents or to run one as well. Running one brings control of the customer relationship, but also the work of signing retailers, keeping product data accurate and handling complaints about orders. ABB used a specialist platform for the commerce side rather than presenting it as all its own work.
+
+**For retailers**, a bank app is one more place where products may be read by software before a person sees them. Mastercard's developer guide suggests storing an agent identifier, a flag that marks the order as agent-made and the customer's captured intent on each order record, the last of these to support dispute resolution. That advice applies whoever owns the agent.
+
+**For both**, the rules are still moving. Strong evidence of what a customer approved helps settle an argument, but it does not say who pays when the agent shows the wrong item. ABB's announcement does not address that.
+
+## What Is Still Unknown?
+
+| Question | Status as of 1 January 2027 |
+|---|---|
+| Number of customers or orders | Not published |
+| Spending limits or fees for agent purchases | Not stated in the announcement |
+| Who is liable for an agent's mistake | Not stated in the announcement |
+| How Irshad's offers are ranked | Not stated in the announcement |
+| Further retailers | Planned; no names or dates |
+| AI model behind the assistants | Not stated in the announcement |
+
+The ranking question deserves the most attention as the service grows. A bank that owns the agent, issues the card and chooses the retail partners has an interest in every step of the sale. Even with one retailer, the order in which products appear can steer a sale. With several, customers will need to know whether the offer shown first is the best one for them or the best one for the bank.`,
+    faqs: [
+        {
+            question: "What is ABB's AI shopping agent?",
+            answer: "ABB's AI shopping agent is a service inside the ABB mobile app in Azerbaijan, run through the bank's assistants AI-nur and AI-khan. Customers describe a product, compare the retailer's matching offers and pay with a card saved via Masterpass, using Mastercard Agent Pay. ABB announced it on 29 December 2026."
+        },
+        {
+            question: "What is an issuer-owned AI agent?",
+            answer: "An issuer-owned AI agent is an agent run by the bank that issued the customer's card, rather than by an outside AI platform. ABB says its service is the world's first live deployment of one on Mastercard Agent Pay. That is the bank's own claim."
+        },
+        {
+            question: "Does the ABB agent buy things on its own?",
+            answer: "Not according to ABB's announcement. The assistant finds and compares offers, then the customer chooses one and completes the payment in the app. The announcement does not describe unattended or scheduled purchases."
+        },
+        {
+            question: "Which retailers work with ABB's shopping agent?",
+            answer: "Irshad is the only retailer covered at launch. ABB says it plans to expand the range of participating retailers over time, but has given no names or dates."
+        },
+        {
+            question: "What is Mastercard Agent Pay?",
+            answer: "Mastercard Agent Pay is Mastercard's program for payments made through AI agents, announced on 29 April 2025. It requires agents to be registered and verified, and uses tokenized credentials called Agentic Tokens so that issuers and merchants can recognize agent transactions."
+        },
+        {
+            question: "How does a bank check what an AI agent bought?",
+            answer: "In ABB's description, a bank uses two records. Verifiable Intent links the cardholder's identity, instructions and transaction, and the Clarity API gives the issuer order details to compare with what the cardholder approved."
+        }
+    ]
+},
 ];
